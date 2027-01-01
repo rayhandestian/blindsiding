@@ -161,3 +161,39 @@ Exhaustive n=13 launched with STORE_MIN=4 (scratch/k3l0_n13.txt).
 TODO verification of the n=14 loss: PNS and the exhaustive solver share
 lib.rs (static test, option generation with the "stack 1" shortcut). Need a
 certificate + checker that shares nothing, and a blind re-implementation.
+
+## 6. State at 16:05 UTC (for picking up after a restart)
+
+Settled:
+- a(2,0)=5, a(2,1)=6, a(2,l)=7 for l>=2. Certificates in data/ (strategy tables
+  for the sorter, 2 or 3 trains for the adversary). Three implementations agree
+  (Python reference, Rust, JS page engine) plus the checker's three programs.
+- a(3,0)=14. Sorter wins at 13: my exhaustive run (scratch binary solver_v3,
+  STORE_MIN=4, 142,553,217 stored positions, 8685 s wall) AND the independent
+  checker's program (395 s, run three times). Adversary wins at 14: pns proof
+  (40.2M expansions) -> 2,721 trains -> re-collected to 1,152
+  (data/families/k3_l0_n14.txt); "no sorter sorts them" checked by the Rust
+  restricted solver and by the checker's program (on the 2,721).
+- a(3,1): sorter wins to 11 (mine), 12 (checker); pns undecided at 14 and 15
+  after 80M expansions each. So 14 <= a(3,1) <= 21, nothing more.
+- c(2,l) = 5,6,7,7,8,9,10 (l=0..6) exhaustive; 11, 12 (l=7,8) from "no twins of
+  length 10, 11" + Theorem C. Twins of length 12: search still running
+  (scratch/twins_11_12.txt). If none: c(2,9)=13; update README table, derive
+  picks it up from data/logs/twins_n11_n12.txt automatically.
+- Theorem C (P/Q family) proved by hand, refereed, machine-checked r=0..14.
+
+Reviews: review/checker (independent implementation, done), review/referee
+(proofs, done, gaps filled), review/readme-review (running at 16:05).
+
+Pipeline: `python3 tools/run_tables.py quick medium`, then
+`python3 tools/run_tables.py heavy --reuse-logs`, `python3 tools/fill_readme.py`,
+`python3 tools/figure.py`, `python3 -m pytest -q`.
+
+Left to do: apply README review; ask the user for the repository (name
+blindsiding, public, Pages from /docs on main); push; final report.
+Not done and not planned: a(3,1) exactly; visual check of the web page.
+
+Lesson noted: I started to write a "prediction" for the twins searches after
+the length-11 result was already in. That would have been a backdated
+prediction. It was not written; PREDICTIONS.md says that the later runs had no
+predictions.
