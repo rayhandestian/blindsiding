@@ -60,8 +60,9 @@ series.
   offline by `k` stacks. (`b(1) = 3`, `b(2) = 7`.)
 - **Restricted game.** Given a set `F` of trains of length `n`, the adversary
   must stay inside `F`: at every moment the items revealed so far, in order,
-  must be the beginning of at least one train in `F`. "No sorter sorts all of
-  `F`" means the sorter has no winning strategy in this game.
+  must be the beginning of at least one train in `F`. The sorter knows `F`.
+  "No sorter sorts all of `F`" means the sorter has no winning strategy in this
+  game.
 - `c(k, L)` = the least `n` for which no sorter with lookahead `L` sorts all of
   `F = {trains of length n sortable offline by k stacks}`.
 
@@ -76,3 +77,17 @@ and leaves, and now 3 is above 2. So `a(1, L) = 3`.
 After the blind sorter has taken 2 it either leaves 2 on `S1` or shifts it to
 `S2` before the next blind take; the adversary answers 4 in the first case and 3
 in the second, and so on.
+
+## Clarifications added after the independent check
+
+The independent checker was given the text above without this section, and
+listed the points it had to decide for itself. None changed an answer. They are
+settled as follows.
+
+- The sorter in a restricted game knows `F` (now stated above).
+- The adversary's first `min(L, n)` items may be thought of as chosen one after
+  another or all at once; the sorter does not move in between.
+- After a take the next item becomes visible at once, before the sorter's next
+  move.
+- `a` and `c` are defined as "the least `n`"; that the sorter also fails for
+  every larger `n` is Lemma 3 in [PROOFS.md](PROOFS.md).

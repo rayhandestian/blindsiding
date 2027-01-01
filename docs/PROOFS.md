@@ -46,6 +46,11 @@ always show its imagined self the right window, because the only item it adds
 is known), and skips the moves of `n`; Lemma 1. The second is clear: ignore the
 extra item. ∎
 
+The same argument works in the promise version, because a sortable train
+followed by a new largest item is still sortable (the new item arrives last and
+leaves last). So `c(k, L)` is also a threshold: the sorter wins below it and
+loses from it on.
+
 **Lemma 4 (a blind sorter may assume 1 comes last).** Let `L = 0`. If some
 sorter sorts every train of length `n` whose last item is 1, then `W(k,0,n)`.
 
