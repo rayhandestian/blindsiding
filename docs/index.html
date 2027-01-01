@@ -81,9 +81,9 @@
   <tr><th class="l">Sidings</th><th>blind</th><th>see 1 ahead</th><th>see 2 ahead</th><th>see the whole train</th></tr>
   <tr><td class="l">1</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
   <tr><td class="l">2</td><td>4</td><td>5</td><td>6</td><td>6</td></tr>
-  <tr><td class="l">3</td><td id="t30">12 or 13</td><td id="t31">at least 12</td><td id="t32">at least 12</td><td>16 to 20</td></tr>
+  <tr><td class="l">3</td><td>13</td><td>13 to 20</td><td>13 to 20</td><td>16 to 20</td></tr>
 </table>
-<p class="small">Row 1 and the last column are classical (Knuth 1968, Tarjan 1972); "16 to 20" was announced by Jay Pantone and Vincent Vatter in 2026. The rest is from this project. The game on this page only offers sizes a browser can solve in a moment.</p>
+<p class="small">Row 1 and the last column are classical (Knuth 1968, Tarjan 1972); "16 to 20" was announced by Jay Pantone and Vincent Vatter in 2026. The rest is from this project: with three sidings a blind yardmaster can always sort 13 cars, and there is a list of 1,152 trains of 14 cars that no blind yardmaster can sort all of. The game on this page only offers sizes a browser can solve in a moment.</p>
 <p>For two sidings there is a second question: can a yardmaster who sees a fixed number of cars ahead sort every train that <em>can</em> be sorted? No. For every number <code>L</code> of at least 4 there are two sortable trains of <code>L + 4</code> cars that begin with the same <code>L + 1</code> cars and need opposite first moves. For example, with nine cars:</p>
 <p><code>2 4 6 3 7 9 1 8 5</code> and <code>2 4 6 3 7 9 5 1 8</code></p>
 <p>The first can only be sorted if car 2 is moved to siding 2 before car 4 is taken; the second only if it is not.</p>

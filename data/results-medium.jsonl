@@ -1,6 +1,7 @@
 {"game": "free", "k": 3, "lookahead": 0, "n": 10, "program": "pns", "sorter_wins": true}
 {"game": "free", "k": 3, "lookahead": 0, "n": 11, "program": "solver", "sorter_wins": true}
 {"game": "free", "k": 3, "lookahead": 1, "n": 10, "program": "solver", "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 11, "program": "solver", "sorter_wins": true}
 {"game": "promise", "k": 2, "lookahead": 6, "n": 10, "program": "promise", "sortable_trains": 3092691, "sorter_wins": false}
 {"game": "promise", "k": 2, "lookahead": 6, "n": 9, "program": "promise", "sortable_trains": 337816, "sorter_wins": true}
 {"game": "twins", "k": 2, "n": 10, "program": "twins", "sortable_trains": 3092691, "twin_pairs": 0}

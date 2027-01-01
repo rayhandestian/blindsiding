@@ -1,7 +1,12 @@
 # Proofs
 
-Written by Claude. No human has checked these. Each statement says how it was
-also checked by machine, and where the machine check stops.
+Written by Claude. No human has checked these. A referee (another instance of
+Claude, shown only this file and the definition) read an earlier version and
+found no false statement but several gaps; its report is in
+[`review/referee/`](../review/referee/) and the gaps are filled below. Where a
+statement was also checked by machine, it says so and says where the check
+stops. Lemmas 1 to 4 and Theorems A and B have no machine check of their own
+beyond the agreement of the solvers that rely on them.
 
 Notation is that of [SPEC.md](SPEC.md): `k` stacks `S1..Sk` in series, lookahead
 `L`, train length `n`, `W(k,L,n)` = "some sorter sorts every train". Write
@@ -36,6 +41,10 @@ sorter plays as it would from `X`, skipping the moves of `v`. By Lemma 1 these
 moves are legal, and what the sorter has seen of the input is the same in both
 games at every moment, so it can follow the same strategy. Every other item is
 output after `v` in the play from `X`, so the output is sorted. ∎
+
+That the adversary adapts does not matter here or in Lemma 4: a sorter strategy
+is deterministic, so the outcome depends only on the train finally presented,
+and both arguments go train by train. The lemma holds in a restricted game too.
 
 **Lemma 3 (shorter trains are not harder; more lookahead is not worse).**
 `W(k,L,n)` implies `W(k,L,n-1)` and `W(k,L+1,n)`.
@@ -81,26 +90,36 @@ all later items from a winning play; Lemma 1.)
 **(b) Only options that touch stack 1.** Before a take the sorter may make any
 sequence of shifts and outs. Call the resulting position an *option*. Let `Y`
 be an option and look at the moves that led to it; let `X` be the position just
-after the last of those moves that removed an item from `S1` (or the starting
-position, if there was none). From `X` to `Y` only stacks `S2..Sk` are touched.
+after the last of those moves that removed an item from `S1` (or the position right after the previous take, if there was none). From `X` to `Y`
+only stacks `S2..Sk` are touched.
 After the take, a new item lies on top of `S1`, and the same moves are still
 available. So whatever the sorter can do from `Y` after the take, it can do from
 `X` after the take. It is therefore enough to consider options `X` that are the
-starting position or were produced by a move taking an item off `S1`.
+position right after the previous take or were produced by a move taking an
+item off `S1`.
 
-Passing the next number out (Lemma 2) can take an item off `S1` as well, and the
-solver counts that as touching `S1`.
+The solver combines this with Lemma 2, and then a forced pass-out can take an
+item off `S1` too (with three stacks, a shift from `S2` to `S3` can uncover the
+next number, and once that has gone the number after it may be on top of `S1`).
+So the argument has to be made inside the game in which the next number is
+always passed out at once, which by Lemma 2 has the same value from every
+position: let `X` be the position after the last move, chosen or forced, that
+removed an item from `S1`. From `X` to `Y` only `S2..Sk` are touched, so the
+value of `X` after the take is at least that of `Y` after the take. This is
+what the solver does.
 
-**(c) The largest remaining number at the bottom of the last stack can be
-forgotten.** It leaves last, and nothing can ever be placed below it.
+**(c) If the largest number not yet output lies at the bottom of the last
+stack, it can be forgotten.** It leaves last, and nothing can ever be placed
+below it. (Largest of all the numbers not yet output, including those still to
+arrive; not merely the largest in the stacks.)
 (Lemma 1 one way; output it at the very end the other way.)
 
-All three were checked in the only way available: the fast solver with the
-shortcuts agrees with the reference solver without them on every case both can
+Besides the arguments above, all three were checked by machine: the fast
+solver with the shortcuts agrees with the reference solver without them on every case both can
 do (`make crosscheck`), and with the independent checker's program
 (`review/`). See the README for how far that agreement reaches.
 
-## 3. One more stack is worth more than seeing the whole train
+## 3. One more stack is worth at least as much as seeing the whole train
 
 **Theorem A.** `N_on(k+1, 0) >= N_off(k)`. In words: a blind sorter with `k+1`
 stacks sorts every train that is short enough for a sorter with `k` stacks who
@@ -108,14 +127,15 @@ sees everything. Hence, for every lookahead `L`,
 
     b(k) <= a(k+1, 0) <= a(k+1, L) <= b(k+1).
 
-*Proof.* Let `n = N_off(k)`. Take all `n` items onto `S1` without doing anything
+*Proof.* `N_off(k)` is finite, and sortability of every train of one length
+implies it for shorter ones (Lemma 1). Let `n = N_off(k)`. Take all `n` items onto `S1` without doing anything
 else. Now the whole train is known and it sits on `S1` in reverse order. Read
 from the top of `S1` it is some arrangement of `1..n`, and every arrangement of
 `1..n` can be sorted by the `k` stacks `S2..S(k+1)` by the choice of `n`. The
 remaining inequalities are Lemma 3 and the fact that a sorter cannot sort what
 cannot be sorted. ∎
 
-**Theorem B (split by value).** For `L = 0`,
+**Theorem B (split by value).** Let `k >= 2`. For `L = 0`,
 `N_on(k, 0) >= N_off(k-1) + N_on(k-1, 0)`, and for `L >= 1`,
 `N_on(k, L) >= N_off(k-1) + N_on(k-1, 1)`.
 
@@ -127,25 +147,37 @@ items are taken onto `S1` and left there. A small item is taken onto `S1` and
 shifted to `S2` at once, which is a take for `τ`.
 
 When `L = 0`, `τ` is blind, so its moves before a take do not depend on the item
-taken; make them before every take, once per small item. When `L >= 1` the
-sorter sees the head of the input. If it is large, take it. If it is small, it
-is the next item of `τ`'s own train, which is all the lookahead `τ` needs.
+taken; make them once, before the first take after the previous small item has
+arrived, and do not repeat them while large items come. When `L >= 1` the
+sorter sees the head of the input. If it is large, take it, and keep `τ`
+waiting: nothing else touches `S2..Sk`, so the delay is harmless. If it is
+small, it is the next item of `τ`'s own train, which is all the lookahead `τ`
+needs; now let `τ` move and take. When all `m` small items have arrived, which
+the sorter can tell because it knows which numbers have turned up, `τ` sees
+that its train is finished.
 
 When the input is empty `τ` has output `1..m`. The large items are on `S1`, all
 known; there are `M` of them, so the stacks `S2..Sk` can sort them in whatever
 order they lie. ∎
 
 With `N_off(1) = 2`, `N_off(2) = 6`, `N_on(1, L) = 2` this gives
-`N_on(2,0) >= 4` (which is exact) and `N_on(3,0) >= 10`. The computed value of
+`N_on(2,0) >= 4` (which is exact, by Proposition D below) and
+`N_on(3,0) >= 10`. Since `N_on(k-1, 0) >= 2`, Theorem B also makes the first
+inequality of Theorem A strict: `N_on(k, 0) > N_off(k-1)`. The computed value of
 `N_on(3,0)` is larger; see the README.
 
-Knuth's doubling argument for the offline problem splits the train by
-*position* (first half, second half) instead. That split is not available to a
-sorter with limited lookahead: the first half has to be arranged in decreasing
-order, which needs the ranks of its items among themselves before they have all
-been seen.
+Knuth's doubling argument for the offline problem, as described in Vatter's
+survey (see [PRIOR-WORK.md](PRIOR-WORK.md); I have not checked it against
+Knuth's text), splits the train by *position* (first half, second half)
+instead. I do not see how a sorter with limited lookahead could use that split:
+the first half has to be arranged in decreasing order, which needs the ranks of
+its items among themselves before they have all been seen. This is a remark,
+not a theorem.
 
 ## 4. Two stacks: no bounded lookahead sorts everything sortable
+
+In this section `a`, `b`, `c`, `d`, `e` are items of a train. The quantities
+`a(k, L)` and `c(k, L)` appear only with their arguments.
 
 **Theorem C.** Let `r >= 0`, `n = r + 8`, and write `a = n-4`, `b = n-3`,
 `c = n-2`, `d = n-1`, `e = n`. Let `R` be the increasing run `4, 5, ..., r+3`
@@ -160,8 +192,9 @@ to `S2` before `y` is taken, and every way of sorting `Q` leaves 2 on `S1`
 until after `y` is taken.
 
 **Corollary.** `P` and `Q` agree in their first `n - 3` items. A sorter with
-lookahead `L = n - 4` has seen exactly those when it has to decide about 2. So
-no sorter with lookahead `L` sorts both, and
+lookahead `L = n - 4` has seen exactly those (one taken, `L` in the window)
+when it has to decide about 2. Both trains are sortable, so the adversary of
+the promise game may use them. So no sorter with lookahead `L` sorts both, and
 
     c(2, L) <= L + 4    for every L >= 4.
 
@@ -170,14 +203,14 @@ every sortable train.
 
 Write `A = S1`, `B = S2`. Two facts are used throughout.
 
-- (F1) An item can be placed on top of a smaller item in `B` only if that
-  smaller item can never be wanted first, which never happens here: all items
-  in `B` leave towards the output, so the smaller one must leave first and
-  cannot. So `B` always has its smallest item on top.
-- (F2) Nothing is output before 1 has arrived, and 2 is output right after 1.
+- (F1) In a successful play, `B` is decreasing from bottom to top at all
+  times: if `x` is put on a smaller item `s`, then `s` must be output before
+  `x`, but `s` can only leave `B` by the output and `x` lies above it.
+- (F2) Nothing is output before 1 has arrived, and 2 is the next item output
+  after 1.
 
 *Proof that `P` with "shift 2 first" works.* Shift 2 to `B`. By (F1) nothing
-can be put on `B` until 2 has left, so take `R, b, 3, c, e` onto `A`. Take 1 and
+but 1 can be put on `B` until 2 has left, so take `R, b, 3, c, e` onto `A`. Take 1 and
 pass it out; output 2. Now `B` is empty and `A` holds, from the bottom,
 `R, b, 3, c, e`. Shift `e`, then `c`, to `B`; pass 3 out. Shift `b`, then the
 items of `R` from the largest to the smallest, to `B`; now `B` holds
@@ -208,27 +241,28 @@ be the number of items other than 2 that have been taken before `T`. Since
 
 The items other than 2 arrive in the order `R, b, 3, c, e, 1, d, a`.
 
-- *`T` is after 1 has been taken.* Then 1 has been output and 2 is wanted, so
-  `T` comes before any other output, and `R, b, 3, c, e` are all in `B` in
+- *`T` is after 1 has been taken.* At `T` the only item on `A` is 2, so 1 is
+  in `B` or out; in `B` it would end up under 2, against (F1). So 1 has been
+  output and 2 is wanted, `T` comes before any other output, and `R, b, 3, c, e` are all in `B` in
   decreasing order. They would have entered `B` in the order `e, c, b, ...`,
   so `b` entered `B` after `c` and `e` had been taken, hence after 3 had been
   taken; at that moment 3 is either above `b` on `A`, which blocks `b`, or
   already in `B` below where `b` would go, which contradicts decreasing order.
   Impossible.
-- *`T` is before 1 has been taken and `e` or `c` has been taken* (`j >= r+3`).
+- *`T` is before 1 has been taken and `c` has been taken* (`j = r+3` or
+  `r+4`).
   The same argument applies to the items taken so far: `b` and 3 and `c` are
   among them, `c` is below `b` in `B`, so `b` entered `B` after `c` was taken,
   hence after 3 was taken, and 3 blocks it or lies wrongly below it.
   Impossible.
 - *`T` is right after 3 has been taken* (`j = r+2`). Then `B` holds
-  `b, r+3, ..., 4, 3, 2` from the bottom and `A` is empty. By (F1) `B` accepts
-  nothing until 2 has left, which is after 1 has been taken; so `c` and `e` are
-  taken onto `A`, then 1, and `2, 3, ..., r+3` are output. `B` holds `b`,
-  `A` holds `c, e` from the bottom, and `d`, `a` are still to come. The item
-  `a` is wanted next and is the last to arrive, so `d` is taken before `a` is
-  output. While `b` is in `B`, that is until `a` has been output, nothing
-  larger than `b` can be put on `B` (F1), so `e` is still on `A` when `d` is
-  taken, and `d` lies above `e` on `A`. Then `d` enters `B` before `e` does,
+  `b, r+3, ..., 4, 3, 2` from the bottom and `A` is empty. Three things then
+  hold in every play. First, `b` stays in `B` until `a` has been output, and
+  `a` is the last item to arrive, so `d` is taken before `b` leaves `B`.
+  Second, while `b` is in `B` nothing larger than `b` can be put on `B` (F1);
+  so `c` and `e`, which are taken after `T`, stay on `A`, `c` below `e`, until
+  `b` has left. Third, it follows that `e` is still on `A` when `d` is taken,
+  so `d` lies above `e` on `A`. Then `d` enters `B` before `e` does,
   and `e` can only enter `B` after `d` has left it; but `c` is below `e` on
   `A`, must be output before `d`, and cannot reach `B` before `e` has left
   `A`. Impossible.
@@ -238,7 +272,8 @@ The items other than 2 arrive in the order `R, b, 3, c, e, 1, d, a`.
   smallest of them, which is `y`, and `y > 3`. Nothing could be put on `B`
   between `T` and the output of 2, so 3, `c` and `e` were taken onto `A`, and
   3 lies under `c` and `e`. Now 3 is wanted, so `e` and `c` have to be shifted
-  to `B`, on top of `y`, and `y < c < e` cannot leave before 3. Impossible. ∎
+  to `B` while `y` is there, and `y < c < e` cannot leave before 3.
+  Impossible. ∎
 
 The four cases cover every `j >= 1`. The claims about `P` and `Q` were also
 checked by the reference solver for `r = 0, ..., 14`

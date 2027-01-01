@@ -1,5 +1,14 @@
 {
- "big_runs": {},
+ "big_runs": {
+  "solver k=3 L=0 n=11": {
+   "positions_stored": 3466083,
+   "secs": 43.15
+  },
+  "solver k=3 L=1 n=11": {
+   "positions_stored": 11439942,
+   "secs": 51.11
+  }
+ },
  "c2": {
   "0": {
    "how": "exhaustive",
@@ -26,9 +35,20 @@
    "value": 9
   },
   "6": {
-   "how": "no twins of length 9, plus Theorem C",
+   "how": "exhaustive",
    "value": 10
+  },
+  "7": {
+   "how": "no twins of length 10, plus Theorem C",
+   "value": 11
   }
+ },
+ "crosscheck": {
+  "lost_for_sorter": 866,
+  "lost_with_three_stacks": 1,
+  "mismatches": 0,
+  "positions": 4000,
+  "seed": 1
  },
  "families": {
   "k2_l0_n5.txt": {
@@ -142,12 +162,12 @@
   "3,0": {
    "adversary_wins_from": 14,
    "exact": false,
-   "sorter_wins_up_to": 10
+   "sorter_wins_up_to": 11
   },
   "3,1": {
    "adversary_wins_from": null,
    "exact": false,
-   "sorter_wins_up_to": 9
+   "sorter_wins_up_to": 11
   },
   "3,2": {
    "adversary_wins_from": null,
@@ -157,6 +177,7 @@
  },
  "sortable_counts_k2": {
   "1": 1,
+  "10": 3092691,
   "2": 2,
   "3": 6,
   "4": 24,
@@ -166,5 +187,5 @@
   "8": 39374,
   "9": 337816
  },
- "twins_none_up_to": 9
+ "twins_none_up_to": 10
 }

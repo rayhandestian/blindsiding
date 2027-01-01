@@ -1,6 +1,7 @@
-{"game": "free", "k": 3, "lookahead": 0, "n": 11, "positions_stored": 3466083, "program": "solver", "secs": 46.59, "sorter_wins": true}
-{"game": "free", "k": 3, "lookahead": 1, "n": 10, "positions_stored": 2952395, "program": "solver", "secs": 5.25, "sorter_wins": true}
-{"expansions": 1103728, "game": "free", "k": 3, "lookahead": 0, "n": 10, "program": "pns", "secs": 16.57, "sorter_wins": true, "table": 920391}
-{"game": "promise", "k": 2, "lookahead": 6, "n": 9, "program": "promise", "secs": 7.4, "sortable_trains": 337816, "sorter_wins": true}
-{"game": "promise", "k": 2, "lookahead": 6, "n": 10, "program": "promise", "secs": 39.6, "sortable_trains": 3092691, "sorter_wins": false}
-{"game": "twins", "k": 2, "n": 10, "program": "twins", "secs": 28.6, "sortable_trains": 3092691, "twin_pairs": 0}
+{"game": "free", "k": 3, "lookahead": 0, "n": 11, "positions_stored": 3466083, "program": "solver", "secs": 43.15, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 10, "positions_stored": 2952395, "program": "solver", "secs": 3.5, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 11, "positions_stored": 11439942, "program": "solver", "secs": 51.11, "sorter_wins": true}
+{"expansions": 1103728, "game": "free", "k": 3, "lookahead": 0, "n": 10, "program": "pns", "secs": 15.39, "sorter_wins": true, "table": 920391}
+{"game": "promise", "k": 2, "lookahead": 6, "n": 9, "program": "promise", "secs": 7.8, "sortable_trains": 337816, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 6, "n": 10, "program": "promise", "secs": 42.7, "sortable_trains": 3092691, "sorter_wins": false}
+{"game": "twins", "k": 2, "n": 10, "program": "twins", "secs": 26.8, "sortable_trains": 3092691, "twin_pairs": 0}

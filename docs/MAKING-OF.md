@@ -40,15 +40,18 @@ the game is a finite computation, and I found nothing on it.
    for the adversary wins, and checkers that share no code with the solvers.
 7. An independent implementation by a second instance of Claude that was given
    only [`SPEC.md`](SPEC.md) and the family files, and was not told any answer.
-8. A review of this write-up against the data by a third instance that had not
-   seen the work.
+   Its program turned out to be about fifteen times faster than mine, and
+   settled the 13-car case in seven minutes while mine was still running.
+8. A referee's reading of the proofs, and a review of the README against the
+   data, each by an instance that had not seen the work ([`review/`](../review/)).
 
 ## Things that went wrong
 
-- **Four of the first eleven predictions were wrong.** I expected two cars of
-  lookahead not to be enough for two stacks (they are), and I twice guessed the
-  blind three-stack value too low (9, then 11), each time from a formula that
-  fits the smaller cases. Details in `PREDICTIONS.md`.
+- **Five of the eleven predictions were wrong**, all in the same direction. I
+  expected two cars of lookahead not to be enough for two stacks (they are),
+  and I guessed the three-stack values too low four times (for the blind sorter
+  9, then 11, each from a formula that fits the smaller cases; the answer is
+  14). Details in `PREDICTIONS.md`.
 - **The first fast solver was not fast.** It remembered every "can these stacks
   still be emptied?" answer, 27 million of them at 10 cars, and died at 11. The
   second version keeps a bounded cache instead. The third tries "do nothing"
