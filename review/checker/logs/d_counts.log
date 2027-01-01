@@ -1,0 +1,17 @@
+sortable(k=2,n=1) = 1   stored=2  time=0.00s
+sortable(k=2,n=2) = 2   stored=8  time=0.00s
+sortable(k=2,n=3) = 6   stored=31  time=0.00s
+sortable(k=2,n=4) = 24   stored=141  time=0.00s
+sortable(k=2,n=5) = 120   stored=763  time=0.00s
+sortable(k=2,n=6) = 720   stored=4966  time=0.00s
+sortable(k=2,n=7) = 5018   stored=39290  time=0.00s
+sortable(k=2,n=8) = 39374   stored=375898  time=0.06s
+sortable(k=2,n=9) = 337816   stored=4226146  time=1.55s
+sortable(k=3,n=1) = 1   stored=3  time=0.00s
+sortable(k=3,n=2) = 2   stored=12  time=0.00s
+sortable(k=3,n=3) = 6   stored=52  time=0.00s
+sortable(k=3,n=4) = 24   stored=280  time=0.00s
+sortable(k=3,n=5) = 120   stored=1903  time=0.00s
+sortable(k=3,n=6) = 720   stored=15608  time=0.00s
+sortable(k=3,n=7) = 5040   stored=148764  time=0.02s
+sortable(k=3,n=8) = 40320   stored=1600547  time=0.36s

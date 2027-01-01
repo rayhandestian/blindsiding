@@ -1,0 +1,2 @@
+R(k=3,L=0,/home/claude/checker_input/family_A.txt) = NO SORTER SORTS ALL OF F   positions=2486289
+plain closed outfirst (no dead): ABORTED: more than 16000000 positions (memory guard)

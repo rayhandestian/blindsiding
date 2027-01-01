@@ -1,0 +1,10 @@
+adv=0: R(k=3,L=0,/home/claude/checker_input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=2929484  time=1.19s
+closed=0: ABORTED: time limit of 100 s reached; no result (table entries=134094780)
+greedy=0: R(k=3,L=0,/home/claude/checker_input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=4402360  time=2.10s
+dead=0: R(k=3,L=0,/home/claude/checker_input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=225653408  time=77.68s
+empty=0: R(k=3,L=0,/home/claude/checker_input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=4109855  time=1.75s
+etc=0: R(k=3,L=0,/home/claude/checker_input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=3675904  time=1.30s
+orde=tb ordf=tda: R(k=3,L=0,/home/claude/checker_input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=20965994  time=7.58s
+tablemb=16: R(k=3,L=0,/home/claude/checker_input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=3443168  time=1.04s
+
+[exited with code 0]

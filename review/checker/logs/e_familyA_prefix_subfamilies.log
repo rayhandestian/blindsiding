@@ -1,0 +1,5 @@
+prefix length 2 {'SOME': 2}
+prefix length 3 {'SOME': 6}
+prefix length 4 {'SOME': 23}
+prefix length 5 {'SOME': 81}
+prefix length 6 {'SOME': 200}

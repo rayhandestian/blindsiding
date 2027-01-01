@@ -1,0 +1,19 @@
+count(k=1,n=1) brute=1 fast=1
+count(k=1,n=2) brute=2 fast=2
+count(k=1,n=3) brute=5 fast=5
+count(k=1,n=4) brute=14 fast=14
+count(k=1,n=5) brute=42 fast=42
+count(k=1,n=6) brute=132 fast=132
+count(k=1,n=7) brute=429 fast=429
+count(k=2,n=1) brute=1 fast=1
+count(k=2,n=2) brute=2 fast=2
+count(k=2,n=3) brute=6 fast=6
+count(k=2,n=4) brute=24 fast=24
+count(k=2,n=5) brute=120 fast=120
+count(k=2,n=6) brute=720 fast=720
+count(k=3,n=1) brute=1 fast=1
+count(k=3,n=2) brute=2 fast=2
+count(k=3,n=3) brute=6 fast=6
+count(k=3,n=4) brute=24 fast=24
+count(k=3,n=5) brute=120 fast=120
+mismatches: 0  time 19.7s

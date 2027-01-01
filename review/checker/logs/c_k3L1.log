@@ -1,0 +1,10 @@
+W(3,1,1) = TRUE   stored(cumulative)=3  time=0.00s
+W(3,1,2) = TRUE   stored(cumulative)=12  time=0.00s
+W(3,1,3) = TRUE   stored(cumulative)=45  time=0.00s
+W(3,1,4) = TRUE   stored(cumulative)=192  time=0.00s
+W(3,1,5) = TRUE   stored(cumulative)=849  time=0.00s
+W(3,1,6) = TRUE   stored(cumulative)=4061  time=0.00s
+W(3,1,7) = TRUE   stored(cumulative)=20268  time=0.00s
+W(3,1,8) = TRUE   stored(cumulative)=104937  time=0.03s
+W(3,1,9) = TRUE   stored(cumulative)=570656  time=0.17s
+W(3,1,10) = TRUE   stored(cumulative)=3370388  time=1.42s

@@ -1,0 +1,9 @@
+whole family B, blind, 2 stacks: sorter wins = False
+sub-family [(2, 3, 5, 4, 1), (2, 4, 3, 5, 1)] : sorter wins = True
+sub-family [(2, 3, 5, 4, 1), (2, 4, 5, 1, 3)] : sorter wins = True
+sub-family [(2, 4, 3, 5, 1), (2, 4, 5, 1, 3)] : sorter wins = True
+after take 2, 2 on S1:                    sorter wins = False
+2 left on S1, take, adversary gives 4:    sorter wins = False
+2 left on S1, take, adversary gives 3:    sorter wins = True
+2 shifted to S2, take, adversary gives 3: sorter wins = False
+2 shifted to S2, take, adversary gives 4: sorter wins = True

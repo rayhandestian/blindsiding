@@ -1,0 +1,14 @@
+R(k=2,L=0,/home/claude/checker_input/family_B.txt) = NO SORTER SORTS ALL OF F   positions=356
+R(k=2,L=0,/home/claude/checker_input/family_B.txt) = NO SORTER SORTS ALL OF F
+R(k=2,L=5,/home/claude/checker_input/family_C.txt) = NO SORTER SORTS ALL OF F   positions=32273
+R(k=2,L=5,/home/claude/checker_input/family_C.txt) = NO SORTER SORTS ALL OF F
+R(k=2,L=6,/home/claude/checker_input/family_C.txt) = SOME SORTER SORTS ALL OF F   positions=35628
+R(k=2,L=6,/home/claude/checker_input/family_C.txt) = SOME SORTER SORTS ALL OF F
+R(k=2,L=0,/home/claude/checker_input/family_D.txt) = NO SORTER SORTS ALL OF F   positions=2584
+R(k=2,L=0,/home/claude/checker_input/family_D.txt) = NO SORTER SORTS ALL OF F
+R(k=2,L=7,/home/claude/checker_input/family_D.txt) = NO SORTER SORTS ALL OF F   positions=2584
+R(k=2,L=7,/home/claude/checker_input/family_D.txt) = NO SORTER SORTS ALL OF F
+R(k=3,L=0,/home/claude/checker_input/family_D.txt) = SOME SORTER SORTS ALL OF F   positions=942
+R(k=3,L=0,/home/claude/checker_input/family_D.txt) = SOME SORTER SORTS ALL OF F
+R(k=2,L=0,/home/claude/checker_input/family_E.txt) = SOME SORTER SORTS ALL OF F   positions=97
+R(k=2,L=0,/home/claude/checker_input/family_E.txt) = SOME SORTER SORTS ALL OF F

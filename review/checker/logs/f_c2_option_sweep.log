@@ -1,0 +1,38 @@
+== greedy=0 dead=0 closed=0 empty=0 etc=0
+c(2,0) = 5
+c(2,1) = 6
+c(2,2) = 7
+c(2,3) = 7
+c(2,4) = 8
+note: table full (134217728 slots, 107374182 entries); old entries will now be overwritten
+k=2 L=5 n=8 |F|=39374 : some sorter sorts all of F   stored=50078041  time=12.21s
+== adv=0
+c(2,0) = 5
+c(2,1) = 6
+c(2,2) = 7
+c(2,3) = 7
+c(2,4) = 8
+c(2,5) = 9
+== closed=0
+c(2,0) = 5
+c(2,1) = 6
+c(2,2) = 7
+c(2,3) = 7
+c(2,4) = 8
+c(2,5) = 9
+== dead=0
+c(2,0) = 5
+c(2,1) = 6
+c(2,2) = 7
+c(2,3) = 7
+c(2,4) = 8
+c(2,5) = 9
+== orde=tb ordf=tda
+c(2,0) = 5
+c(2,1) = 6
+c(2,2) = 7
+c(2,3) = 7
+c(2,4) = 8
+c(2,5) = 9
+
+[exited with code 0]

@@ -1,0 +1,14 @@
+L=0 n=4: SOME SORTER SORTS ALL OF F   positions=456
+L=0 n=5: NO SORTER SORTS ALL OF F   positions=2675
+L=1 n=5: SOME SORTER SORTS ALL OF F   positions=5368
+L=1 n=6: NO SORTER SORTS ALL OF F   positions=36631
+L=2 n=6: SOME SORTER SORTS ALL OF F   positions=104364
+L=2 n=7: NO SORTER SORTS ALL OF F   positions=519075
+L=3 n=6: SOME SORTER SORTS ALL OF F   positions=124653
+L=3 n=7: NO SORTER SORTS ALL OF F   positions=950755
+L=4 n=7: SOME SORTER SORTS ALL OF F   positions=3131300
+L=4 n=8: ABORTED: more than 8000000 positions (memory guard)
+plain dead closed outfirst, L=4 n=7: SOME SORTER SORTS ALL OF F   positions=112212
+plain dead closed outfirst, L=4 n=8: NO SORTER SORTS ALL OF F   positions=171625
+plain dead closed outfirst, L=5 n=8: SOME SORTER SORTS ALL OF F   positions=1197641
+plain dead closed outfirst, L=5 n=9: NO SORTER SORTS ALL OF F   positions=1578906

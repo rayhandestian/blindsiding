@@ -1,0 +1,8 @@
+== all shortcuts off
+sortable(k=2,n=9) = 337816   stored=15322419  time=5.36s
+sortable(k=3,n=8) = 40320   stored=2715274  time=0.78s
+== plain with dead
+sortable(k=3,n=8) = 40320
+== plain, no optional checks
+plain count 2 9: not finished in 280 s
+sortable(k=3,n=8) = 40320

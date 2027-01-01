@@ -1,0 +1,21 @@
+== Wseq 3 0 12 adv=0 etc=0
+W(3,0,11) = TRUE   stored(cumulative)=16942174  time=6.44s
+W(3,0,12) = TRUE   stored(cumulative)=104949349  time=49.59s
+stats: stored=104949349 (win=77211201 lossSearch=9725042 closedSub=18013106) lossClosed(not stored)=36976072 overwrites=0 compact-keys
+== Wseq 3 0 11 compact=0 empty=0 orde=tb ordf=tda
+W(3,0,10) = TRUE   stored(cumulative)=56686202  time=25.77s
+note: table full (134217728 slots, 107374182 entries); old entries will now be overwritten
+== Wseq 3 0 11 greedy=0
+W(3,0,11) = TRUE   stored(cumulative)=13203395  time=6.85s
+== Wseq 3 0 11 dead=0
+W(3,0,11) = TRUE   stored(cumulative)=21387233  time=10.69s
+== Wseq 3 0 10 closed=0
+W(3,0,10) = TRUE   stored(cumulative)=10000864  time=3.20s
+== W 3 0 10 relabel=0
+W(3,0,10) = TRUE   stored=1952418  time=1.14s
+== W 3 0 9 all shortcuts off (greedy=0 dead=0 closed=0 empty=0 etc=0 relabel=0 compact=0)
+W(3,0,9) = TRUE   stored=6482860  time=1.88s
+== W 3 0 10 all shortcuts off
+W(3,0,10) = TRUE   stored=75716865  time=25.95s
+== Wseq 3 0 11 closed=0
+W(3,0,11) = TRUE   stored(cumulative)=84805594  time=34.35s

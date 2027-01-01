@@ -1,0 +1,15 @@
+W(3,0,1) = TRUE   stored(cumulative)=3  time=0.00s
+W(3,0,2) = TRUE   stored(cumulative)=11  time=0.00s
+W(3,0,3) = TRUE   stored(cumulative)=37  time=0.01s
+W(3,0,4) = TRUE   stored(cumulative)=131  time=0.03s
+W(3,0,5) = TRUE   stored(cumulative)=545  time=0.10s
+W(3,0,6) = TRUE   stored(cumulative)=2551  time=0.24s
+W(3,0,7) = TRUE   stored(cumulative)=12738  time=0.09s
+W(3,0,8) = TRUE   stored(cumulative)=65859  time=0.03s
+W(3,0,9) = TRUE   stored(cumulative)=352125  time=0.15s
+W(3,0,10) = TRUE   stored(cumulative)=1979380  time=0.99s
+W(3,0,11) = TRUE   stored(cumulative)=11634518  time=7.68s
+W(3,0,12) = TRUE   stored(cumulative)=71666263  time=49.76s
+note: table full (393216000 slots, 314572800 entries); old entries will now be overwritten
+W(3,0,13) = TRUE   stored(cumulative)=472995938  time=299.37s
+stats: stored=472995938 (win=310694470 lossSearch=11374731 closedSub=150926737) lossClosed(not stored)=0 overwrites=97019999 compact-keys

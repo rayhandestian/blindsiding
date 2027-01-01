@@ -1,0 +1,24 @@
+count(k=1,n=1) plain=1 game=1
+count(k=1,n=2) plain=2 game=2
+count(k=1,n=3) plain=5 game=5
+count(k=1,n=4) plain=14 game=14
+count(k=1,n=5) plain=42 game=42
+count(k=1,n=6) plain=132 game=132
+count(k=1,n=7) plain=429 game=429
+count(k=1,n=8) plain=1430 game=1430
+count(k=2,n=1) plain=1 game=1
+count(k=2,n=2) plain=2 game=2
+count(k=2,n=3) plain=6 game=6
+count(k=2,n=4) plain=24 game=24
+count(k=2,n=5) plain=120 game=120
+count(k=2,n=6) plain=720 game=720
+count(k=2,n=7) plain=5018 game=5018
+count(k=2,n=8) plain=39374 game=39374
+count(k=3,n=1) plain=1 game=1
+count(k=3,n=2) plain=2 game=2
+count(k=3,n=3) plain=6 game=6
+count(k=3,n=4) plain=24 game=24
+count(k=3,n=5) plain=120 game=120
+count(k=3,n=6) plain=720 game=720
+count(k=3,n=7) plain=5040 game=5040
+mismatches: 0  time 47.2s

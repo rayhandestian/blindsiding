@@ -1,0 +1,8 @@
+R(k=3,L=0,/home/claude/checker_input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=3146192  time=1.42s
+R(k=2,L=0,/home/claude/checker_input/family_B.txt; |F|=3, n=5) = NO SORTER SORTS ALL OF F   stored=40  time=0.00s
+R(k=2,L=5,/home/claude/checker_input/family_C.txt; |F|=2, n=9) = NO SORTER SORTS ALL OF F   stored=298  time=0.00s
+R(k=2,L=6,/home/claude/checker_input/family_C.txt; |F|=2, n=9) = SOME SORTER SORTS ALL OF F   stored=144  time=0.00s
+R(k=2,L=0,/home/claude/checker_input/family_D.txt; |F|=1, n=7) = NO SORTER SORTS ALL OF F   stored=33  time=0.00s
+R(k=2,L=7,/home/claude/checker_input/family_D.txt; |F|=1, n=7) = NO SORTER SORTS ALL OF F   stored=85  time=0.00s
+R(k=3,L=0,/home/claude/checker_input/family_D.txt; |F|=1, n=7) = SOME SORTER SORTS ALL OF F   stored=40  time=0.00s
+R(k=2,L=0,/home/claude/checker_input/family_E.txt; |F|=2, n=5) = SOME SORTER SORTS ALL OF F   stored=36  time=0.00s

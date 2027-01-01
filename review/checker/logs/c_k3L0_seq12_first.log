@@ -1,0 +1,13 @@
+W(3,0,1) = TRUE   stored(cumulative)=3  time=0.00s
+W(3,0,2) = TRUE   stored(cumulative)=11  time=0.00s
+W(3,0,3) = TRUE   stored(cumulative)=37  time=0.00s
+W(3,0,4) = TRUE   stored(cumulative)=130  time=0.00s
+W(3,0,5) = TRUE   stored(cumulative)=518  time=0.00s
+W(3,0,6) = TRUE   stored(cumulative)=2239  time=0.00s
+W(3,0,7) = TRUE   stored(cumulative)=10182  time=0.00s
+W(3,0,8) = TRUE   stored(cumulative)=48042  time=0.01s
+W(3,0,9) = TRUE   stored(cumulative)=238377  time=0.07s
+W(3,0,10) = TRUE   stored(cumulative)=1283295  time=0.53s
+W(3,0,11) = TRUE   stored(cumulative)=7924081  time=4.41s
+W(3,0,12) = TRUE   stored(cumulative)=58659816  time=41.75s
+stats: stored=58659816 (win=39785638 lossSearch=1007930 closedSub=17866248) lossClosed(not stored)=0 overwrites=0 compact-keys

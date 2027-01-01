@@ -1,0 +1,15 @@
+W(3,0,1) = TRUE   stored(cumulative)=3  time=0.01s
+W(3,0,2) = TRUE   stored(cumulative)=13  time=0.01s
+W(3,0,3) = TRUE   stored(cumulative)=44  time=0.02s
+W(3,0,4) = TRUE   stored(cumulative)=158  time=0.08s
+W(3,0,5) = TRUE   stored(cumulative)=649  time=0.26s
+W(3,0,6) = TRUE   stored(cumulative)=2978  time=0.54s
+W(3,0,7) = TRUE   stored(cumulative)=14605  time=0.17s
+W(3,0,8) = TRUE   stored(cumulative)=74925  time=0.06s
+W(3,0,9) = TRUE   stored(cumulative)=402382  time=0.33s
+W(3,0,10) = TRUE   stored(cumulative)=2301399  time=1.99s
+W(3,0,11) = TRUE   stored(cumulative)=13742312  time=11.95s
+W(3,0,12) = TRUE   stored(cumulative)=86403053  time=86.17s
+note: table full (196608000 slots, 157286400 entries); old entries will now be overwritten
+W(3,0,13) = TRUE   stored(cumulative)=773613842  time=1094.64s
+ABORTED: time limit of 2400 s reached; no result (table entries=196608000)

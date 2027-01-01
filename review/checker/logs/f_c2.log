@@ -1,0 +1,48 @@
+k=2 L=0 n=1 |F|=1 : some sorter sorts all of F   stored=2  time=0.00s
+k=2 L=0 n=2 |F|=2 : some sorter sorts all of F   stored=8  time=0.00s
+k=2 L=0 n=3 |F|=6 : some sorter sorts all of F   stored=27  time=0.00s
+k=2 L=0 n=4 |F|=24 : some sorter sorts all of F   stored=114  time=0.00s
+k=2 L=0 n=5 |F|=120 : NO sorter sorts all of F   stored=542  time=0.00s
+c(2,0) = 5
+k=2 L=1 n=1 |F|=1 : some sorter sorts all of F   stored=2  time=0.00s
+k=2 L=1 n=2 |F|=2 : some sorter sorts all of F   stored=10  time=0.00s
+k=2 L=1 n=3 |F|=6 : some sorter sorts all of F   stored=39  time=0.00s
+k=2 L=1 n=4 |F|=24 : some sorter sorts all of F   stored=161  time=0.00s
+k=2 L=1 n=5 |F|=120 : some sorter sorts all of F   stored=836  time=0.00s
+k=2 L=1 n=6 |F|=720 : NO sorter sorts all of F   stored=3547  time=0.00s
+c(2,1) = 6
+k=2 L=2 n=1 |F|=1 : some sorter sorts all of F   stored=2  time=0.00s
+k=2 L=2 n=2 |F|=2 : some sorter sorts all of F   stored=8  time=0.00s
+k=2 L=2 n=3 |F|=6 : some sorter sorts all of F   stored=44  time=0.00s
+k=2 L=2 n=4 |F|=24 : some sorter sorts all of F   stored=205  time=0.00s
+k=2 L=2 n=5 |F|=120 : some sorter sorts all of F   stored=1064  time=0.00s
+k=2 L=2 n=6 |F|=720 : some sorter sorts all of F   stored=6852  time=0.00s
+k=2 L=2 n=7 |F|=5018 : NO sorter sorts all of F   stored=22139  time=0.01s
+c(2,2) = 7
+k=2 L=3 n=1 |F|=1 : some sorter sorts all of F   stored=2  time=0.00s
+k=2 L=3 n=2 |F|=2 : some sorter sorts all of F   stored=8  time=0.00s
+k=2 L=3 n=3 |F|=6 : some sorter sorts all of F   stored=36  time=0.00s
+k=2 L=3 n=4 |F|=24 : some sorter sorts all of F   stored=223  time=0.00s
+k=2 L=3 n=5 |F|=120 : some sorter sorts all of F   stored=1269  time=0.00s
+k=2 L=3 n=6 |F|=720 : some sorter sorts all of F   stored=8183  time=0.00s
+k=2 L=3 n=7 |F|=5018 : NO sorter sorts all of F   stored=39977  time=0.01s
+c(2,3) = 7
+k=2 L=4 n=1 |F|=1 : some sorter sorts all of F   stored=2  time=0.00s
+k=2 L=4 n=2 |F|=2 : some sorter sorts all of F   stored=8  time=0.00s
+k=2 L=4 n=3 |F|=6 : some sorter sorts all of F   stored=36  time=0.00s
+k=2 L=4 n=4 |F|=24 : some sorter sorts all of F   stored=192  time=0.00s
+k=2 L=4 n=5 |F|=120 : some sorter sorts all of F   stored=1353  time=0.00s
+k=2 L=4 n=6 |F|=720 : some sorter sorts all of F   stored=9413  time=0.00s
+k=2 L=4 n=7 |F|=5018 : some sorter sorts all of F   stored=74500  time=0.02s
+k=2 L=4 n=8 |F|=39374 : NO sorter sorts all of F   stored=370396  time=0.12s
+c(2,4) = 8
+k=2 L=5 n=1 |F|=1 : some sorter sorts all of F   stored=2  time=0.00s
+k=2 L=5 n=2 |F|=2 : some sorter sorts all of F   stored=8  time=0.00s
+k=2 L=5 n=3 |F|=6 : some sorter sorts all of F   stored=36  time=0.00s
+k=2 L=5 n=4 |F|=24 : some sorter sorts all of F   stored=192  time=0.00s
+k=2 L=5 n=5 |F|=120 : some sorter sorts all of F   stored=1212  time=0.00s
+k=2 L=5 n=6 |F|=720 : some sorter sorts all of F   stored=9963  time=0.00s
+k=2 L=5 n=7 |F|=5018 : some sorter sorts all of F   stored=85220  time=0.01s
+k=2 L=5 n=8 |F|=39374 : some sorter sorts all of F   stored=799834  time=0.21s
+k=2 L=5 n=9 |F|=337816 : NO sorter sorts all of F   stored=3113915  time=1.80s
+c(2,5) = 9
