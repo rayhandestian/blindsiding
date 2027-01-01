@@ -13,6 +13,8 @@
 //! Independent of reference/ref.py, which is the specification.
 
 use std::collections::HashSet;
+
+pub mod promise;
 use std::hash::{BuildHasherDefault, Hasher};
 
 pub const MAXK: usize = 4;

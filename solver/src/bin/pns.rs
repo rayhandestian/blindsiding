@@ -228,6 +228,74 @@ impl Pns {
         }
     }
 
+
+    /// After the root has been proved lost for the sorter: walk the proof and
+    /// write down every train the adversary might end up presenting. Against
+    /// each sorter option the adversary's reply is the first proved one.
+    /// `rev` holds the revealed items in original labels.
+    fn trains(
+        &mut self,
+        s: &State,
+        n: usize,
+        rev: &mut Vec<u8>,
+        out: &mut std::collections::BTreeSet<Vec<u8>>,
+        limit: usize,
+    ) {
+        if out.len() >= limit {
+            return;
+        }
+        // s is normalized and proved, or dead
+        if !self.sv.unloadable(s) {
+            let mut full = rev.clone();
+            for v in 1..=n as u8 {
+                if !full.contains(&v) {
+                    full.push(v);
+                }
+            }
+            out.insert(full);
+            return;
+        }
+        let cands = self.sv.candidates(s, false);
+        for c in cands.iter() {
+            let kids = self.adversary_children(c);
+            // which value was revealed for each child: same order as adversary_children
+            let mut vals: Vec<u8> = Vec::new();
+            if self.ell == 0 {
+                let mut r = c.rem;
+                while r != 0 {
+                    let b = 31 - r.leading_zeros();
+                    r &= !(1u32 << b);
+                    vals.push((b + 1) as u8 + c.out);
+                }
+            } else if c.rem == 0 {
+                vals.push(0);
+            } else {
+                let mut r = c.rem;
+                while r != 0 {
+                    let b = 31 - r.leading_zeros();
+                    r &= !(1u32 << b);
+                    vals.push((b + 1) as u8 + c.out);
+                }
+            }
+            let mut found = false;
+            for (i, kid) in kids.iter().enumerate() {
+                if kid.pn == 0 {
+                    if vals[i] != 0 {
+                        rev.push(vals[i]);
+                    }
+                    let ks = kid.s;
+                    self.trains(&ks, n, rev, out, limit);
+                    if vals[i] != 0 {
+                        rev.pop();
+                    }
+                    found = true;
+                    break;
+                }
+            }
+            assert!(found, "proof incomplete");
+        }
+    }
+
     /// Root: the adversary picks the first window (nothing to pick when blind).
     fn root(&mut self, n: usize) -> (u64, u64) {
         let s0 = State::new(self.k, n);
@@ -306,6 +374,21 @@ fn main() {
     } else {
         "?"
     };
+    if pn == 0 && args.len() > 5 && ell == 0 {
+        // write the adversary's trains
+        let mut out = std::collections::BTreeSet::new();
+        let mut rev: Vec<u8> = Vec::new();
+        let mut s0 = State::new(k, n);
+        s0.normalize();
+        p.trains(&s0, n, &mut rev, &mut out, 50_000_000);
+        use std::io::Write;
+        let mut f = std::io::BufWriter::new(std::fs::File::create(&args[5]).unwrap());
+        for t in out.iter() {
+            let strs: Vec<String> = t.iter().map(|v| v.to_string()).collect();
+            writeln!(f, "{}", strs.join(" ")).unwrap();
+        }
+        eprintln!("wrote {} trains to {}", out.len(), args[5]);
+    }
     println!(
         "pns k={} l={} n={} {} pn={} dn={} expansions={} table={} secs={:.2}",
         k,
