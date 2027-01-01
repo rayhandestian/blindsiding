@@ -223,7 +223,8 @@ where the referee found gaps, and not re-read by a referee after that.
   consequence of Lemma 1, but the 14-car result has not been confirmed without
   it: with it switched off, the checker's run did not finish.
 - The entries for `L = 7` and `8` in the second table depend on one program's
-  search for twins, run once.
+  search for twins, run once. A search at length 12 was started and stopped
+  after about 80 minutes of processor time without having finished.
 - `make heavy` was never run as one command. Its results in `data/` were put
   together from the logs of the same commands run separately during the
   session; see [`data/README.md`](data/README.md).
@@ -233,8 +234,9 @@ where the referee found gaps, and not re-read by a referee after that.
   repository, according to that repository.)
 - The search for earlier work was two rounds of web search. See
   [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md) for what was read.
-- The web page was tested in a headless DOM (`tools/page_smoke_test.js`), not
-  looked at in a browser.
+- The web page was tested in a headless DOM (`tools/page_smoke_test.js`) and
+  looked at once in a desktop browser, through a preview service, for its first
+  screen and one move. It was not tried on a phone or in dark mode.
 
 ## Predictions, including the wrong ones
 
@@ -266,7 +268,7 @@ Needs Rust and Python 3 with pytest; nothing else.
 ```
 make            # build, tests, quick tables: about 2 minutes
 make medium     # lengths 10 and 11: a few minutes
-make heavy      # lengths 12 and 13, the search at 14, twins of length 11 and 12: many hours, 5 GB
+make heavy      # lengths 12 and 13, the search at 14, twins of length 11: about three hours, 5 GB
 make check      # re-run the quick tables and compare with data/ byte for byte
 ```
 

@@ -42,9 +42,12 @@ the same commands, run separately during the session and kept in `logs/`:
 - `pns_k3_l0_n14.txt`: the proof-number search at 14 cars. Its first line
   ("wrote 2721 trains ...") is from the extra argument that writes the trains
   out; `make heavy` does not pass it.
-- `twins_n11_n12.txt`: the search for twins. The time printed for length 11
-  includes about 80 minutes during which the process was paused to give
-  another run the processor.
+- `twins_n11.txt`: the search for twins of length 11. It is the output of
+  `twins 11 12`, which was stopped during length 12 after about 80 minutes of
+  processor time there without a result; `make heavy` runs length 11 only.
+  The time printed for length 11 includes about 80 minutes during which the
+  process was paused to give another run the processor; the search itself took
+  about 6 minutes of processor time.
 - `pns_*_undecided.txt`: proof-number searches that ran out of budget without
   an answer (13 cars blind; 14 and 15 cars with one car of lookahead). They
   are not used for any result.

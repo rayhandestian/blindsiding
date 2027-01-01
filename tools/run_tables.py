@@ -74,7 +74,7 @@ TIERS = {
     'heavy': [
         ('solver', ['3', '0', '13', '12'], {'STORE_MIN': '4', 'STATS': '1'}, 'solver_k3_l0_n12_n13.txt'),
         ('pns', ['3', '0', '14', '100000000'], {}, 'pns_k3_l0_n14.txt'),
-        ('twins', ['11', '12'], {}, 'twins_n11_n12.txt'),
+        ('twins', ['11', '11'], {}, 'twins_n11.txt'),
     ],
 }
 

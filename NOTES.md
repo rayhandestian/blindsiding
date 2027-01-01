@@ -197,3 +197,23 @@ Lesson noted: I started to write a "prediction" for the twins searches after
 the length-11 result was already in. That would have been a backdated
 prediction. It was not written; PREDICTIONS.md says that the later runs had no
 predictions.
+
+## 7. Published (16:30 UTC)
+
+- README review done; its findings and what was changed are in
+  review/readme-review/. The README was largely rewritten after it.
+- Repository created by the user: https://github.com/rayhandestian/blindsiding
+  (public). Pushed branch main. Pages to be switched on by the user
+  (branch main, folder /docs).
+- The twins search at length 12 was stopped unfinished (about 80 minutes of
+  processor time on that length). Length 11 stands: none. `make heavy` now
+  runs length 11 only.
+- The page was looked at once in a real browser through htmlpreview.github.io
+  (first screen, one move): it renders and plays.
+
+Open, if anyone picks this up:
+- a(3,1): does one car of lookahead let three sidings sort 14 cars? The
+  checker's program (review/checker/game.cpp) did blind 13 in 7 minutes; 14
+  with one car ahead is perhaps ten hours for it.
+- twins of length 12 and beyond; or a proof that twins never exist.
+- a direct (certificate-free) confirmation that the adversary wins at 14.
