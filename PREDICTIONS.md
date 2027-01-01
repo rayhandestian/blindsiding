@@ -28,6 +28,20 @@ Predictions:
 | P6 | c(2,l) is finite for every l I can reach (no bounded lookahead sorts all two-stack-sortable trains), and c(2,l) <= l + 6 | 60% |
 | P7 | a(k,l) is nondecreasing in l and in k in everything computed (this should be provable; listed as a check on the code) | 97% |
 
+## Block 2 (2027-01-01, after the two-stack table and after learning a(3,0) >= 11 from the reference solver; before the fast solver was run on three stacks)
+
+| id | statement | my confidence |
+|----|-----------|---------------|
+| P8 | a(3,0) = 11 | 45% |
+| P9 | a(3,1) = 13 | 25% |
+| P10 | a(3,l) stops growing at some l <= 6 that I can compute, i.e. a small lookahead already gives the three-stack sorter everything up to length 16 | 15% |
+| P11 | the fast solver (with its shortcut of only considering positions produced by a step that takes an item off stack 1) agrees with the reference solver on every (k, l, n) both can do | 90% |
+
 ## Outcomes
 
-(to be filled in)
+- P1 right: a(2,0) = 5.
+- P2 right: a(2,1) = 6.
+- P3 WRONG: a(2,2) = 7, not 6. Two items of lookahead are as good as the whole train for two stacks.
+- P4 WRONG: a(3,0) >= 11 (reference solver: sorter wins at n = 9 and n = 10).
+
+(more to be filled in)

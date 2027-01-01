@@ -56,3 +56,21 @@ Facts used (to be re-derived in the write-up):
   every train of length 2^k is sortable blind: a(k,0) >= 2^k + 1.
   Knuth's time split (first half / second half) is NOT online (needs ranks inside
   the first half before they are known).
+
+## 2. First runs (2027-01-01)
+
+Reference solver (reference/ref.py) reproduces the offline facts it was not
+tuned to: one stack = Av(231) for n <= 6; two stacks sort 1,2,6,24,120,720,5018
+of the permutations of length 1..7; 2435761 unsortable.
+
+Two stacks, sorter wins (W) / adversary wins (L), n = 1..7:
+  l=0  W W W W L L L   -> a(2,0) = 5   (P1 right)
+  l=1  W W W W W L L   -> a(2,1) = 6   (P2 right)
+  l=2  W W W W W W L   -> a(2,2) = 7   (P3 WRONG: I guessed a(2,2)=6)
+  l>=3 same as l=2.
+So two items of lookahead already give the two-stack sorter everything that
+seeing the whole train gives, as far as "sort every train of length n" goes.
+
+Three stacks, blind, reference solver: W for n = 1..10 (n=10 took 40 s), then the
+process ran out of memory at n = 11. So a(3,0) >= 11 and P4 (a(3,0)=9) is WRONG:
+the value-split bound is not tight for blind sorters at k = 3.
