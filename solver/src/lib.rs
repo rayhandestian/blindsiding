@@ -253,6 +253,8 @@ pub struct Solver {
     pub hist: [u64; 16],
     pub lost: u64,
     pub lost_cands: u64,
+    /// positions with fewer unrevealed-or-visible items than this are not stored
+    pub store_min: usize,
 }
 
 impl Solver {
@@ -268,6 +270,7 @@ impl Solver {
             hist: [0; 16],
             lost: 0,
             lost_cands: 0,
+            store_min: 0,
         }
     }
 
@@ -419,25 +422,38 @@ impl Solver {
         if s.wlen == 0 && s.rem == 0 {
             return true;
         }
+        // Positions with few unrevealed items are cheap to redo and are most of
+        // the positions there are; they are not stored.
+        let store = s.rem.count_ones() as usize + s.wlen as usize >= self.store_min;
         let key = s.pack();
-        if let Some(r) = self.memo.get(key) {
-            return r;
-        }
-        self.nodes += 1;
-        let cands = self.candidates(&s, false);
-        let mut res = false;
-        for (idx, c) in cands.iter().enumerate() {
-            if self.adversary_fails(c) {
-                res = true;
-                self.hist[idx.min(15)] += 1;
-                break;
+        if store {
+            if let Some(r) = self.memo.get(key) {
+                return r;
             }
         }
-        if !res {
-            self.lost += 1;
-            self.lost_cands += cands.len() as u64;
+        self.nodes += 1;
+        // Doing nothing before the take is right most of the time; try it
+        // before working out the other options.
+        let mut res = self.adversary_fails(&s);
+        if res {
+            self.hist[0] += 1;
+        } else {
+            let cands = self.candidates(&s, false);
+            for (idx, c) in cands.iter().enumerate().skip(1) {
+                if self.adversary_fails(c) {
+                    res = true;
+                    self.hist[idx.min(15)] += 1;
+                    break;
+                }
+            }
+            if !res {
+                self.lost += 1;
+                self.lost_cands += cands.len() as u64;
+            }
         }
-        self.memo.insert(key, res);
+        if store {
+            self.memo.insert(key, res);
+        }
         res
     }
 

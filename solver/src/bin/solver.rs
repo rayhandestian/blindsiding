@@ -12,6 +12,9 @@ fn main() {
     let nmin: usize = if args.len() > 4 { args[4].parse().unwrap() } else { 1 };
     assert!(k >= 1 && k <= MAXK && nmax + k < MAXN);
     let mut sv = Solver::new(k, ell);
+    if let Ok(v) = std::env::var("STORE_MIN") {
+        sv.store_min = v.parse().unwrap();
+    }
     for n in nmin..=nmax {
         let t = std::time::Instant::now();
         let r = sv.sorter_wins(n);

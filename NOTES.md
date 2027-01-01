@@ -146,3 +146,18 @@ Hand proof (to be written up and machine-checked for r up to ~15):
   lookahead n-4 has seen only those when it must decide.
   => c(2,l) <= l+4 for every l >= 5: no bounded lookahead sorts all
      two-stack-sortable trains.
+
+## 5. Blind three stacks: threshold is 13 or 14 (12:55 UTC)
+
+pns 3 0 14: L, proof found after 40.2M expansions (187 s). So a(3,0) <= 14.
+With W at n=12: 13 <= a(3,0) <= 14. pns at n=13 undecided so far.
+
+Solver speed-up: try "do nothing before the take" first and only build the list
+of other options if that fails (97% of positions are won by doing nothing);
+positions with fewer than STORE_MIN unrevealed items are not stored.
+n=11: 18.7 s / 3.5M stored (was 190 s / 16.4M). Cross-check still 0 mismatches.
+Exhaustive n=13 launched with STORE_MIN=4 (scratch/k3l0_n13.txt).
+
+TODO verification of the n=14 loss: PNS and the exhaustive solver share
+lib.rs (static test, option generation with the "stack 1" shortcut). Need a
+certificate + checker that shares nothing, and a blind re-implementation.
