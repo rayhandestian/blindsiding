@@ -94,6 +94,6 @@ fn main() {
             let s: Vec<String> = t.iter().map(|v| v.to_string()).collect();
             writeln!(f, "{}", s.join(" ")).unwrap();
         }
-        println!("minimal family: {} trains written to {}", trains.len(), args[4]);
+        println!("family of {} trains written to {}", trains.len(), args[4]);
     }
 }
