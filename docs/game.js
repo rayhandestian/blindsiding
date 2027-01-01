@@ -155,32 +155,27 @@ Game.prototype.sorterWins = function (p) {
 };
 
 // The adversary's choice at a take from p: a value that leaves the sorter lost
-// if there is one, otherwise the value that leaves it the fewest winning options.
+// if there is one; otherwise, if possible, one after which taking the next car
+// without rearranging anything would lose.
 Game.prototype.adversaryReveal = function (p, rng) {
   var rv = this.reveals(p);
   if (rv.length === 1) return rv[0];
-  var losing = [], scored = [];
+  var losing = [], traps = [];
   for (var b = 0; b < rv.length; b++) {
     var q = this.take(p, rv[b]);
-    if (!this.sorterWins(q)) losing.push(rv[b]);
-    else {
-      var good = 0, opts = this.options(q);
-      for (var a = 0; a < opts.length; a++) {
-        var rr = this.reveals(opts[a]), all = this.inputLeft(opts[a]) > 0;
-        for (var c = 0; c < rr.length && all; c++) {
-          var q2 = this.take(opts[a], rr[c]);
-          if (!q2 || !this.sorterWins(q2)) all = false;
-        }
-        if (all || this.inputLeft(opts[a]) === 0) good++;
-      }
-      scored.push([good / Math.max(1, opts.length), rv[b]]);
+    if (!this.sorterWins(q)) { losing.push(rv[b]); continue; }
+    if (losing.length) continue;
+    var rr = this.reveals(q), lazyWins = this.inputLeft(q) > 0;
+    for (var c = 0; c < rr.length && lazyWins; c++) {
+      var q2 = this.take(q, rr[c]);
+      if (!q2 || !this.sorterWins(q2)) lazyWins = false;
     }
+    if (!lazyWins && this.inputLeft(q) > 0) traps.push(rv[b]);
   }
   var pick = function (arr) { return arr[Math.floor((rng ? rng() : Math.random()) * arr.length)]; };
   if (losing.length) return pick(losing);
-  scored.sort(function (x, y) { return x[0] - y[0]; });
-  var best = scored.filter(function (x) { return x[0] === scored[0][0]; }).map(function (x) { return x[1]; });
-  return pick(best);
+  if (traps.length) return pick(traps);
+  return pick(rv);
 };
 
 // Does some sorter sort every train of length n?  (W(k, L, n) of the spec.)

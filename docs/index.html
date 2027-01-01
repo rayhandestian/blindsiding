@@ -99,7 +99,7 @@
     { k: 2, L: 1, n: 5, text: '2 sidings, 1 ahead, 5 cars', verdict: 'can always be won' },
     { k: 2, L: 1, n: 6, text: '2 sidings, 1 ahead, 6 cars', verdict: 'cannot be won' },
     { k: 2, L: 2, n: 6, text: '2 sidings, 2 ahead, 6 cars', verdict: 'can always be won' },
-    { k: 3, L: 0, n: 8, text: '3 sidings, blind, 8 cars', verdict: 'can always be won' }
+    { k: 3, L: 0, n: 7, text: '3 sidings, blind, 7 cars', verdict: 'can always be won' }
   ];
   var $ = function (id) { return document.getElementById(id); };
   var game, pos, history, n, over, presetIndex = -1;
@@ -115,7 +115,7 @@
     else { d.textContent = v; d.style.background = colour(v); }
     return d;
   }
-  function maxN(k, L) { return k === 1 ? 6 : (k === 2 ? 8 : (L >= 1 ? 7 : 8)); }
+  function maxN(k, L) { return k === 1 ? 6 : (k === 2 ? 8 : 7); }
 
   function fillN() {
     var k = +$('k').value, L = +$('L').value, sel = $('n'), old = +sel.value || 5;
@@ -177,8 +177,12 @@
   }
   function doTake() {
     if (over) return;
-    var reveal = game.adversaryReveal(pos);
-    apply(game.take(pos, reveal));
+    // the opponent may need a moment to think with three sidings
+    say('…', '');
+    setTimeout(function () {
+      var reveal = game.adversaryReveal(pos);
+      apply(game.take(pos, reveal));
+    }, 0);
   }
   function after() {
     over = false;
