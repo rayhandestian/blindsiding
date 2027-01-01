@@ -1,0 +1,4 @@
+{"game": "free", "k": 3, "lookahead": 0, "n": 12, "positions_stored": 11127080, "program": "solver", "secs": 381.54, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 13, "positions_stored": 142553217, "program": "solver", "secs": 8685.34, "sorter_wins": true}
+{"expansions": 40238833, "game": "free", "k": 3, "lookahead": 0, "n": 14, "program": "pns", "secs": 187.31, "sorter_wins": false, "table": 32272137}
+{"game": "twins", "k": 2, "n": 11, "program": "twins", "secs": 5579.0, "sortable_trains": 29659731, "twin_pairs": 0}

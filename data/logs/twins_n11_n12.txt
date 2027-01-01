@@ -1,0 +1,1 @@
+twins n=11 sortable=29659731 twin_pairs=0 secs=5579.0

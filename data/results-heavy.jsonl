@@ -1,0 +1,4 @@
+{"game": "free", "k": 3, "lookahead": 0, "n": 12, "program": "solver", "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 13, "program": "solver", "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 14, "program": "pns", "sorter_wins": false}
+{"game": "twins", "k": 2, "n": 11, "program": "twins", "sortable_trains": 29659731, "twin_pairs": 0}

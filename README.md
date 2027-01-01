@@ -72,14 +72,14 @@ ceiling.
 no sorter with two stacks and lookahead `L` sorts every *sortable* train of that
 length.
 
-| `L` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | every `L >= 4` |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| `c(2, L)` | <!--v:c2_0-->5<!--/v--> | <!--v:c2_1-->6<!--/v--> | <!--v:c2_2-->7<!--/v--> | <!--v:c2_3-->7<!--/v--> | <!--v:c2_4-->8<!--/v--> | <!--v:c2_5-->9<!--/v--> | <!--v:c2_6-->10<!--/v--> | <!--v:c2_7-->11<!--/v--> | <!--v:c2_8-->12<!--/v--> | <!--v:c2_9-->13<!--/v--> | at most `L + 4`, at least `L + 3` |
+| `L` | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | every `L >= 4` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `c(2, L)` | <!--v:c2_0-->5<!--/v--> | <!--v:c2_1-->6<!--/v--> | <!--v:c2_2-->7<!--/v--> | <!--v:c2_3-->7<!--/v--> | <!--v:c2_4-->8<!--/v--> | <!--v:c2_5-->9<!--/v--> | <!--v:c2_6-->10<!--/v--> | <!--v:c2_7-->11<!--/v--> | <!--v:c2_8-->12<!--/v--> | at most `L + 4`, at least `L + 3` |
 
 Up to `L = 6` the values are from exhaustive search over all sortable trains.
-For `L = 7, 8, 9` the upper bound is Theorem C and the lower bound is a search
+For `L = 7` and `8` the upper bound is Theorem C and the lower bound is a search
 showing that there are no "twins" (defined in [docs/PROOFS.md](docs/PROOFS.md))
-of length up to <!--v:twins_none_up_to-->12<!--/v-->.
+of length up to <!--v:twins_none_up_to-->11<!--/v-->.
 
 ## What is proved, what is computed, what is guessed
 
@@ -117,7 +117,7 @@ not checked by a human):
   solver here (about two hours for length 13) and the independent checker's
   (under seven minutes).
 - The promise values for `L <= 6` and the absence of twins up to length
-  <!--v:twins_none_up_to-->12<!--/v-->.
+  <!--v:twins_none_up_to-->11<!--/v-->.
 
 **Guessed:**
 
@@ -198,7 +198,7 @@ Needs Rust and Python 3 with pytest; nothing else.
 ```
 make            # build, tests, quick tables: about 2 minutes
 make medium     # lengths 10 and 11: a few minutes
-make heavy      # lengths 12 and 13, the search at 14, twins to 12: hours, 4 GB
+make heavy      # lengths 12 and 13, the search at 14, twins of length 11 and 12: hours, 5 GB
 make check      # re-run the quick tables and compare with data/ byte for byte
 ```
 

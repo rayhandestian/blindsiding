@@ -1,8 +1,21 @@
 {
  "big_runs": {
+  "pns k=3 L=0 n=14": {
+   "expansions": 40238833,
+   "secs": 187.31,
+   "table": 32272137
+  },
   "solver k=3 L=0 n=11": {
    "positions_stored": 3466083,
    "secs": 43.15
+  },
+  "solver k=3 L=0 n=12": {
+   "positions_stored": 11127080,
+   "secs": 381.54
+  },
+  "solver k=3 L=0 n=13": {
+   "positions_stored": 142553217,
+   "secs": 8685.34
   },
   "solver k=3 L=1 n=11": {
    "positions_stored": 11439942,
@@ -41,6 +54,10 @@
   "7": {
    "how": "no twins of length 10, plus Theorem C",
    "value": 11
+  },
+  "8": {
+   "how": "no twins of length 11, plus Theorem C",
+   "value": 12
   }
  },
  "crosscheck": {
@@ -161,8 +178,8 @@
   },
   "3,0": {
    "adversary_wins_from": 14,
-   "exact": false,
-   "sorter_wins_up_to": 11
+   "exact": true,
+   "sorter_wins_up_to": 13
   },
   "3,1": {
    "adversary_wins_from": null,
@@ -178,6 +195,7 @@
  "sortable_counts_k2": {
   "1": 1,
   "10": 3092691,
+  "11": 29659731,
   "2": 2,
   "3": 6,
   "4": 24,
@@ -187,5 +205,5 @@
   "8": 39374,
   "9": 337816
  },
- "twins_none_up_to": 10
+ "twins_none_up_to": 11
 }
