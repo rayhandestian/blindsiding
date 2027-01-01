@@ -1,0 +1,170 @@
+{
+ "big_runs": {},
+ "c2": {
+  "0": {
+   "how": "exhaustive",
+   "value": 5
+  },
+  "1": {
+   "how": "exhaustive",
+   "value": 6
+  },
+  "2": {
+   "how": "exhaustive",
+   "value": 7
+  },
+  "3": {
+   "how": "exhaustive",
+   "value": 7
+  },
+  "4": {
+   "how": "exhaustive",
+   "value": 8
+  },
+  "5": {
+   "how": "exhaustive",
+   "value": 9
+  },
+  "6": {
+   "how": "no twins of length 9, plus Theorem C",
+   "value": 10
+  }
+ },
+ "families": {
+  "k2_l0_n5.txt": {
+   "beats_every_sorter": true,
+   "k": 2,
+   "lookahead": 0,
+   "n": 5,
+   "trains": 3
+  },
+  "k2_l1_n6.txt": {
+   "beats_every_sorter": true,
+   "k": 2,
+   "lookahead": 1,
+   "n": 6,
+   "trains": 2
+  },
+  "k2_unsortable_n7.txt": {
+   "beats_every_sorter": true,
+   "k": 2,
+   "lookahead": 2,
+   "n": 7,
+   "trains": 1
+  },
+  "k3_l0_n14.txt": {
+   "beats_every_sorter": true,
+   "k": 3,
+   "lookahead": 0,
+   "n": 14,
+   "trains": 1152
+  },
+  "pq_n8.txt": {
+   "beats_every_sorter": true,
+   "k": 2,
+   "lookahead": 4,
+   "n": 8,
+   "trains": 2
+  },
+  "pq_n9.txt": {
+   "beats_every_sorter": true,
+   "k": 2,
+   "lookahead": 5,
+   "n": 9,
+   "trains": 2
+  },
+  "promise_k2_l2_n7.txt": {
+   "beats_every_sorter": true,
+   "k": 2,
+   "lookahead": 2,
+   "n": 7,
+   "trains": 2
+  },
+  "promise_k2_l3_n7.txt": {
+   "beats_every_sorter": true,
+   "k": 2,
+   "lookahead": 3,
+   "n": 7,
+   "trains": 2
+  }
+ },
+ "free": {
+  "1,0": {
+   "adversary_wins_from": 3,
+   "exact": true,
+   "sorter_wins_up_to": 2
+  },
+  "1,1": {
+   "adversary_wins_from": 3,
+   "exact": true,
+   "sorter_wins_up_to": 2
+  },
+  "1,2": {
+   "adversary_wins_from": 3,
+   "exact": true,
+   "sorter_wins_up_to": 2
+  },
+  "2,0": {
+   "adversary_wins_from": 5,
+   "exact": true,
+   "sorter_wins_up_to": 4
+  },
+  "2,1": {
+   "adversary_wins_from": 6,
+   "exact": true,
+   "sorter_wins_up_to": 5
+  },
+  "2,2": {
+   "adversary_wins_from": 7,
+   "exact": true,
+   "sorter_wins_up_to": 6
+  },
+  "2,3": {
+   "adversary_wins_from": 7,
+   "exact": true,
+   "sorter_wins_up_to": 6
+  },
+  "2,4": {
+   "adversary_wins_from": 7,
+   "exact": true,
+   "sorter_wins_up_to": 6
+  },
+  "2,5": {
+   "adversary_wins_from": 7,
+   "exact": true,
+   "sorter_wins_up_to": 6
+  },
+  "2,6": {
+   "adversary_wins_from": 7,
+   "exact": true,
+   "sorter_wins_up_to": 6
+  },
+  "3,0": {
+   "adversary_wins_from": 14,
+   "exact": false,
+   "sorter_wins_up_to": 10
+  },
+  "3,1": {
+   "adversary_wins_from": null,
+   "exact": false,
+   "sorter_wins_up_to": 9
+  },
+  "3,2": {
+   "adversary_wins_from": null,
+   "exact": false,
+   "sorter_wins_up_to": 8
+  }
+ },
+ "sortable_counts_k2": {
+  "1": 1,
+  "2": 2,
+  "3": 6,
+  "4": 24,
+  "5": 120,
+  "6": 720,
+  "7": 5018,
+  "8": 39374,
+  "9": 337816
+ },
+ "twins_none_up_to": 9
+}

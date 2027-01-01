@@ -247,3 +247,66 @@ everything after its first take, and that take involves no choice). Whether
 two sortable trains that differ only in the order of their last two items and
 need opposite treatment of the first item. There are none of length up to the
 bound stated in the README, by exhaustive search.
+
+## 5. Two table entries by hand
+
+These are not needed (the entries have machine-checked certificates in
+`data/`), but they show what the certificates say. `A = S1`, `B = S2`, and (F1)
+is as in section 4: in any successful play the last stack has its smallest item
+on top at all times.
+
+**Proposition D.** `a(2, 0) = 5`.
+
+*Proof.* `W(2,0,4)` is Theorem B (`2 + 2 = 4`). For five items, the adversary
+uses the three trains
+
+    T1 = 2 3 5 4 1,    T2 = 2 4 3 5 1,    T3 = 2 4 5 1 3.
+
+The sorter takes 2. Before its next (blind) take it either shifts 2 to `B` or
+not.
+
+*2 shifted.* The adversary continues with `T1`. Nothing but 1 can go on `B`
+until 2 has left, and 2 leaves after 1 has arrived, so 3, 5, 4 are taken onto
+`A` in this order. When 1 and 2 are out, 3 is wanted and lies under 5 and 4.
+They would enter `B` as 4, then 5 on top of it; but 4 cannot leave before 3.
+
+*2 left on `A`.* The second take delivers 4 (both `T2` and `T3`), so `A` holds
+2, 4. Keeping `B` decreasing, the sorter can do one of three things before the
+third take.
+
+- Nothing. The adversary continues with `T2` and 3 lands on 4. Now 2 is under
+  4 and 3, cannot be output before 1 arrives, and cannot move before 4 and 3
+  have gone to `B`, where 4 would land on 3, which cannot have left.
+- Shift 4. The adversary continues with `T3` and 5 lands on 2. Then 5 cannot
+  enter `B` while 4 is there, 4 cannot leave before 2, and 2 cannot move
+  before 5.
+- Shift 4 and then 2, so `B` holds 4, 2 and `A` is empty. The adversary
+  continues with `T2`: 3 is delivered and cannot go on top of 2, so the next
+  blind take puts 5 on top of 3. After 1 and 2 have left, 3 is wanted and lies
+  under 5, which cannot go on top of 4. ∎
+
+**Proposition E.** `a(2, 1) <= 6`: no sorter that sees one item ahead sorts both
+
+    U1 = 3 2 4 6 5 1    and    U2 = 3 2 5 4 6 1.
+
+*Proof.* The sorter takes 3 and sees 2. It must decide whether to shift 3 to
+`B` before taking 2, and it has not seen the third item.
+
+*3 shifted.* The adversary continues with `U1`. Nothing larger than 3 can enter
+`B` until 3 has left, which is after 1, the last item, has arrived. So 4, 6, 5
+are on `A` in this order when 1 arrives. Later 4 is wanted; it lies under 6 and
+5, which would enter `B` as 5, then 6 on top of it, and 5 cannot leave before
+4.
+
+*3 left on `A`.* Then 2 lands on 3, and the adversary continues with `U2`.
+While 2 is in the machine 3 cannot move: 2 is either above it on `A` or on top
+of `B`. And 2 leaves only after 1, the last item, has been taken. So 5, 4 and 6
+are taken while 3 is on `A`. When 3 finally moves, everything above it on `A`
+has gone to `B`, and since 3 is output before 4, 5 and 6, all three are then in
+`B`, in decreasing order from the bottom: they entered as 6, 5, 4. So 5 entered
+`B` after 6 was taken, hence 5 was still on `A` when 4 was taken, and 4 lay
+above 5 on `A`. Then 4 had to leave `A` before 5, but it entered `B` after 5. ∎
+
+The matching `W(2,1,5)` has no hand proof here; it is the strategy table
+`data/strategies/k2_l1_n5.json`, which `tools/verify_strategy.py` runs on all
+120 trains.

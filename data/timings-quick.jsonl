@@ -1,0 +1,146 @@
+{"game": "free", "k": 1, "lookahead": 0, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 1, "lookahead": 0, "n": 2, "positions_stored": 2, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 1, "lookahead": 0, "n": 3, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 1, "lookahead": 1, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 1, "lookahead": 1, "n": 2, "positions_stored": 3, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 1, "lookahead": 1, "n": 3, "positions_stored": 6, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 1, "lookahead": 2, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 1, "lookahead": 2, "n": 2, "positions_stored": 3, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 1, "lookahead": 2, "n": 3, "positions_stored": 7, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 2, "lookahead": 0, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 0, "n": 2, "positions_stored": 3, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 0, "n": 3, "positions_stored": 8, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 0, "n": 4, "positions_stored": 24, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 0, "n": 5, "positions_stored": 90, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 2, "lookahead": 1, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 1, "n": 2, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 1, "n": 3, "positions_stored": 13, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 1, "n": 4, "positions_stored": 45, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 1, "n": 5, "positions_stored": 175, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 1, "n": 6, "positions_stored": 697, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 2, "lookahead": 2, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 2, "n": 2, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 2, "n": 3, "positions_stored": 16, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 2, "n": 4, "positions_stored": 65, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 2, "n": 5, "positions_stored": 279, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 2, "n": 6, "positions_stored": 1332, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 2, "n": 7, "positions_stored": 4347, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 2, "lookahead": 3, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 3, "n": 2, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 3, "n": 3, "positions_stored": 16, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 3, "n": 4, "positions_stored": 77, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 3, "n": 5, "positions_stored": 379, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 3, "n": 6, "positions_stored": 1968, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 3, "n": 7, "positions_stored": 6600, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 2, "lookahead": 4, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 4, "n": 2, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 4, "n": 3, "positions_stored": 16, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 4, "n": 4, "positions_stored": 77, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 4, "n": 5, "positions_stored": 439, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 4, "n": 6, "positions_stored": 2570, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 4, "n": 7, "positions_stored": 9034, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 2, "lookahead": 5, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 5, "n": 2, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 5, "n": 3, "positions_stored": 16, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 5, "n": 4, "positions_stored": 77, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 5, "n": 5, "positions_stored": 439, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 5, "n": 6, "positions_stored": 2930, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 5, "n": 7, "positions_stored": 11024, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 2, "lookahead": 6, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 6, "n": 2, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 6, "n": 3, "positions_stored": 16, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 6, "n": 4, "positions_stored": 77, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 6, "n": 5, "positions_stored": 439, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 6, "n": 6, "positions_stored": 2930, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 2, "lookahead": 6, "n": 7, "positions_stored": 12002, "program": "solver", "secs": 0.0, "sorter_wins": false}
+{"game": "free", "k": 3, "lookahead": 0, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 2, "positions_stored": 3, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 3, "positions_stored": 8, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 4, "positions_stored": 26, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 5, "positions_stored": 106, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 6, "positions_stored": 532, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 7, "positions_stored": 3194, "program": "solver", "secs": 0.01, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 8, "positions_stored": 22382, "program": "solver", "secs": 0.04, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 9, "positions_stored": 179823, "program": "solver", "secs": 0.14, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 0, "n": 10, "positions_stored": 1631167, "program": "solver", "secs": 1.55, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 2, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 3, "positions_stored": 13, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 4, "positions_stored": 46, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 5, "positions_stored": 193, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 6, "positions_stored": 976, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 7, "positions_stored": 5869, "program": "solver", "secs": 0.01, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 8, "positions_stored": 41098, "program": "solver", "secs": 0.05, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 1, "n": 9, "positions_stored": 328724, "program": "solver", "secs": 0.19, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 2, "n": 1, "positions_stored": 1, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 2, "n": 2, "positions_stored": 4, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 2, "n": 3, "positions_stored": 16, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 2, "n": 4, "positions_stored": 66, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 2, "n": 5, "positions_stored": 296, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 2, "n": 6, "positions_stored": 1530, "program": "solver", "secs": 0.0, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 2, "n": 7, "positions_stored": 9252, "program": "solver", "secs": 0.01, "sorter_wins": true}
+{"game": "free", "k": 3, "lookahead": 2, "n": 8, "positions_stored": 64862, "program": "solver", "secs": 0.05, "sorter_wins": true}
+{"expansions": 5, "game": "free", "k": 1, "lookahead": 0, "n": 3, "program": "pns", "secs": 0.0, "sorter_wins": false, "table": 8}
+{"expansions": 25, "game": "free", "k": 2, "lookahead": 0, "n": 4, "program": "pns", "secs": 0.0, "sorter_wins": true, "table": 30}
+{"expansions": 101, "game": "free", "k": 2, "lookahead": 0, "n": 5, "program": "pns", "secs": 0.0, "sorter_wins": false, "table": 125}
+{"expansions": 255, "game": "free", "k": 2, "lookahead": 1, "n": 5, "program": "pns", "secs": 0.0, "sorter_wins": true, "table": 249}
+{"expansions": 663, "game": "free", "k": 2, "lookahead": 1, "n": 6, "program": "pns", "secs": 0.0, "sorter_wins": false, "table": 762}
+{"expansions": 2008, "game": "free", "k": 2, "lookahead": 2, "n": 6, "program": "pns", "secs": 0.01, "sorter_wins": true, "table": 2002}
+{"expansions": 3158, "game": "free", "k": 2, "lookahead": 2, "n": 7, "program": "pns", "secs": 0.01, "sorter_wins": false, "table": 3642}
+{"expansions": 167466, "game": "free", "k": 3, "lookahead": 0, "n": 9, "program": "pns", "secs": 0.8, "sorter_wins": true, "table": 134684}
+{"game": "promise", "k": 2, "lookahead": 0, "n": 1, "program": "promise", "secs": 0.0, "sortable_trains": 1, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 0, "n": 2, "program": "promise", "secs": 0.0, "sortable_trains": 2, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 0, "n": 3, "program": "promise", "secs": 0.0, "sortable_trains": 6, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 0, "n": 4, "program": "promise", "secs": 0.0, "sortable_trains": 24, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 0, "n": 5, "program": "promise", "secs": 0.0, "sortable_trains": 120, "sorter_wins": false}
+{"game": "promise", "k": 2, "lookahead": 1, "n": 1, "program": "promise", "secs": 0.0, "sortable_trains": 1, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 1, "n": 2, "program": "promise", "secs": 0.0, "sortable_trains": 2, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 1, "n": 3, "program": "promise", "secs": 0.0, "sortable_trains": 6, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 1, "n": 4, "program": "promise", "secs": 0.0, "sortable_trains": 24, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 1, "n": 5, "program": "promise", "secs": 0.0, "sortable_trains": 120, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 1, "n": 6, "program": "promise", "secs": 0.0, "sortable_trains": 720, "sorter_wins": false}
+{"game": "promise", "k": 2, "lookahead": 2, "n": 1, "program": "promise", "secs": 0.0, "sortable_trains": 1, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 2, "n": 2, "program": "promise", "secs": 0.0, "sortable_trains": 2, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 2, "n": 3, "program": "promise", "secs": 0.0, "sortable_trains": 6, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 2, "n": 4, "program": "promise", "secs": 0.0, "sortable_trains": 24, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 2, "n": 5, "program": "promise", "secs": 0.0, "sortable_trains": 120, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 2, "n": 6, "program": "promise", "secs": 0.0, "sortable_trains": 720, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 2, "n": 7, "program": "promise", "secs": 0.0, "sortable_trains": 5018, "sorter_wins": false}
+{"game": "promise", "k": 2, "lookahead": 3, "n": 1, "program": "promise", "secs": 0.0, "sortable_trains": 1, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 3, "n": 2, "program": "promise", "secs": 0.0, "sortable_trains": 2, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 3, "n": 3, "program": "promise", "secs": 0.0, "sortable_trains": 6, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 3, "n": 4, "program": "promise", "secs": 0.0, "sortable_trains": 24, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 3, "n": 5, "program": "promise", "secs": 0.0, "sortable_trains": 120, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 3, "n": 6, "program": "promise", "secs": 0.0, "sortable_trains": 720, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 3, "n": 7, "program": "promise", "secs": 0.0, "sortable_trains": 5018, "sorter_wins": false}
+{"game": "promise", "k": 2, "lookahead": 4, "n": 1, "program": "promise", "secs": 0.0, "sortable_trains": 1, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 4, "n": 2, "program": "promise", "secs": 0.0, "sortable_trains": 2, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 4, "n": 3, "program": "promise", "secs": 0.0, "sortable_trains": 6, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 4, "n": 4, "program": "promise", "secs": 0.0, "sortable_trains": 24, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 4, "n": 5, "program": "promise", "secs": 0.0, "sortable_trains": 120, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 4, "n": 6, "program": "promise", "secs": 0.0, "sortable_trains": 720, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 4, "n": 7, "program": "promise", "secs": 0.0, "sortable_trains": 5018, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 4, "n": 8, "program": "promise", "secs": 0.1, "sortable_trains": 39374, "sorter_wins": false}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 1, "program": "promise", "secs": 0.0, "sortable_trains": 1, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 2, "program": "promise", "secs": 0.0, "sortable_trains": 2, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 3, "program": "promise", "secs": 0.0, "sortable_trains": 6, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 4, "program": "promise", "secs": 0.0, "sortable_trains": 24, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 5, "program": "promise", "secs": 0.0, "sortable_trains": 120, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 6, "program": "promise", "secs": 0.0, "sortable_trains": 720, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 7, "program": "promise", "secs": 0.0, "sortable_trains": 5018, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 8, "program": "promise", "secs": 0.3, "sortable_trains": 39374, "sorter_wins": true}
+{"game": "promise", "k": 2, "lookahead": 5, "n": 9, "program": "promise", "secs": 1.3, "sortable_trains": 337816, "sorter_wins": false}
+{"game": "twins", "k": 2, "n": 4, "program": "twins", "secs": 0.0, "sortable_trains": 24, "twin_pairs": 0}
+{"game": "twins", "k": 2, "n": 5, "program": "twins", "secs": 0.0, "sortable_trains": 120, "twin_pairs": 0}
+{"game": "twins", "k": 2, "n": 6, "program": "twins", "secs": 0.0, "sortable_trains": 720, "twin_pairs": 0}
+{"game": "twins", "k": 2, "n": 7, "program": "twins", "secs": 0.0, "sortable_trains": 5018, "twin_pairs": 0}
+{"game": "twins", "k": 2, "n": 8, "program": "twins", "secs": 0.1, "sortable_trains": 39374, "twin_pairs": 0}
+{"game": "twins", "k": 2, "n": 9, "program": "twins", "secs": 1.0, "sortable_trains": 337816, "twin_pairs": 0}
+{"file": "data/families/k2_l0_n5.txt", "game": "family", "k": 2, "lookahead": 0, "n": 5, "program": "family", "secs": 0.0, "sorter_wins": false, "trains": 3}
+{"file": "data/families/k2_l1_n6.txt", "game": "family", "k": 2, "lookahead": 1, "n": 6, "program": "family", "secs": 0.0, "sorter_wins": false, "trains": 2}
+{"file": "data/families/k2_unsortable_n7.txt", "game": "family", "k": 2, "lookahead": 2, "n": 7, "program": "family", "secs": 0.0, "sorter_wins": false, "trains": 1}
+{"file": "data/families/promise_k2_l2_n7.txt", "game": "family", "k": 2, "lookahead": 2, "n": 7, "program": "family", "secs": 0.0, "sorter_wins": false, "trains": 2}
+{"file": "data/families/promise_k2_l3_n7.txt", "game": "family", "k": 2, "lookahead": 3, "n": 7, "program": "family", "secs": 0.0, "sorter_wins": false, "trains": 2}
+{"file": "data/families/pq_n8.txt", "game": "family", "k": 2, "lookahead": 4, "n": 8, "program": "family", "secs": 0.0, "sorter_wins": false, "trains": 2}
+{"file": "data/families/pq_n9.txt", "game": "family", "k": 2, "lookahead": 5, "n": 9, "program": "family", "secs": 0.0, "sorter_wins": false, "trains": 2}
+{"file": "data/families/k3_l0_n14.txt", "game": "family", "k": 3, "lookahead": 0, "n": 14, "program": "family", "secs": 2.8, "sorter_wins": false, "trains": 1152}
