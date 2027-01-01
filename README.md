@@ -235,8 +235,8 @@ where the referee found gaps, and not re-read by a referee after that.
 - The search for earlier work was two rounds of web search. See
   [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md) for what was read.
 - The web page was tested in a headless DOM (`tools/page_smoke_test.js`) and
-  looked at once in a desktop browser, through a preview service, for its first
-  screen and one move. It was not tried on a phone or in dark mode.
+  looked at in a desktop browser for its first screen and one move. It was not
+  tried on a phone or in dark mode.
 
 ## Predictions, including the wrong ones
 
