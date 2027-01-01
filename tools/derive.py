@@ -99,6 +99,10 @@ def main():
             big[key] = {x: t[x] for x in ('positions_stored', 'expansions', 'table', 'secs') if x in t}
     s['big_runs'] = big
 
+    cc = os.path.join(ROOT, 'data', 'crosscheck.json')
+    if os.path.exists(cc):
+        s['crosscheck'] = json.load(open(cc))
+
     with open(os.path.join(ROOT, 'data', 'summary.json'), 'w') as f:
         json.dump(s, f, indent=1, sort_keys=True)
         f.write('\n')

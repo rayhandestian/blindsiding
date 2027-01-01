@@ -24,7 +24,7 @@ def random_position(rng, k, ell, n):
         raise AssertionError
     return stacks, window, hidden
 
-def main(seed=1, count=400, cases=((2, 0, 6), (2, 0, 7), (2, 1, 7), (2, 2, 7), (2, 3, 8), (3, 0, 8), (3, 0, 9), (3, 1, 8), (3, 2, 8), (3, 1, 9))):
+def main(seed=1, count=400, record=None, cases=((2, 0, 6), (2, 0, 7), (2, 1, 7), (2, 2, 7), (2, 3, 8), (3, 0, 8), (3, 0, 9), (3, 1, 8), (3, 2, 8), (3, 1, 9))):
     rng = random.Random(seed)
     lines, expect = [], []
     tally = {}
@@ -50,7 +50,14 @@ def main(seed=1, count=400, cases=((2, 0, 6), (2, 0, 7), (2, 1, 7), (2, 2, 7), (
     print('positions:', len(lines), 'mismatches:', len(bad))
     for b in bad[:10]:
         print('  MISMATCH', b)
+    if record:
+        import json
+        with open(record, 'w') as f:
+            json.dump({'seed': seed, 'positions': len(lines), 'lost_for_sorter': expect.count('L'),
+                       'lost_with_three_stacks': sum(v for k2, v in tally.items() if k2[0] == 3 and k2[3] == 'L'),
+                       'mismatches': len(bad)}, f, indent=1, sort_keys=True)
+            f.write('\n')
     return len(bad)
 
 if __name__ == '__main__':
-    sys.exit(1 if main() else 0)
+    sys.exit(1 if main(record='data/crosscheck.json') else 0)
