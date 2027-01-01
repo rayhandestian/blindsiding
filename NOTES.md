@@ -74,3 +74,75 @@ seeing the whole train gives, as far as "sort every train of length n" goes.
 Three stacks, blind, reference solver: W for n = 1..10 (n=10 took 40 s), then the
 process ran out of memory at n = 11. So a(3,0) >= 11 and P4 (a(3,0)=9) is WRONG:
 the value-split bound is not tight for blind sorters at k = 3.
+
+## 3. Three stacks, fast solver (2027-01-01)
+
+Fast solver v1 was no faster than Python (29 s at n=10) and died of memory at
+n=11: its table of static ("can these stacks still be emptied in order")
+results had 27M entries at n=10. v2: static test is an exact DFS with a bounded
+lossy cache keyed by pattern; positions in an open-addressing table, 16 bytes
+each; largest value at the bottom of the last stack is dropped (inert).
+Cross-check against reference: 0 mismatches (but for k=3 every case both can do
+is a sorter win, so this says little about losing positions at k=3. TODO:
+compare on random mid-game positions).
+
+k=3 l=0: n=10 W (1.63M positions, 15 s); n=11 W (16.4M positions, 190 s).
+So a(3,0) >= 12. P8 (a(3,0)=11) WRONG.
+
+Idea that came up while waiting, and is now refuted by the n=11 result:
+  blind capacity N_on(k,0) = N_off(k-1) + N_on(k-1,0)
+  (keep the big half on S1 until the end and sort it offline with k-1 stacks;
+  pass the small half through and sort it blind with k-1 stacks).
+  That gives 2+2 = 4 for k=2 (exact) and 6+4 = 10 for k=3, as a LOWER bound.
+  It is a valid lower bound, but the sorter does better at k=3 (11 at least).
+Valid general facts from that idea (to prove in the write-up):
+  N_on(k,0) >= N_off(k-1)            (blind with one more stack beats clairvoyant)
+  N_on(k,0) >= N_off(k-1) + N_on(k-1,0)
+  N_on(k,l) <= N_off(k)
+
+## 4. Results so far (2027-01-01 12:45 UTC)
+
+k=3 l=0 n=12: W (178,323,567 positions, 2208 s, 4.4 GB). So a(3,0) >= 13.
+k=3 l=1 n=11: W (29.3M positions, 306 s). (And a(3,1) >= a(3,0) >= 13.)
+Exhaustive W-proofs cost about e*n! positions (the sorter mostly just holds
+everything on stack 1, so the position is the whole prefix). n=13 needs ~2e9
+positions = 32 GB: not possible as is.
+
+Proof-number search (solver/src/bin/pns.rs) agrees on every case tried
+(k=1,2 all; k=3 n<=9). On k=3 l=0 n=12 it was still undecided after 40M
+expansions (pn=865, dn=457229), consistent with W.
+
+WLOG for the blind game: the adversary sends 1 last. (Given a sorter that wins
+whenever 1 is last: when 1 turns up early, pass it straight out and otherwise
+carry on; the blind sorter's pre-take moves never depended on it.) So the blind
+game on n items is a "loading game" on n-1 items: get them into the stacks,
+blind, in a configuration that can be emptied in order.
+
+### Promise version, two stacks (adversary must present a 2-sortable train)
+Reference (Python) and Rust (solver/src/bin/promise.rs) agree for l=0..4.
+  c(2,l) = 5, 6, 7, 7, 8, 9, 10   for l = 0..6
+Sortable counts reproduced on the way: 5018, 39374, 337816, 3092691 (n=7..10).
+(My memory said 336870 for n=9; that was wrong, 337816 matches the other repo.)
+P6 right so far (finite, <= l+6).
+
+"Twins" = two sortable trains differing only in the order of the last two items
+that need opposite first decisions. None exist for n <= 9 (reference/twins.py),
+so c(2,l) >= l+4 for l <= 6 and the computed values for l=4,5,6 are exactly l+4.
+
+Defeating families printed by the solver (FAMILY=1):
+  l=2 n=7: 2543761 2546137 2546317 2546371
+  l=3 n=7: 2643517 2643571 2643751
+  l=4 n=8: 25368147 25368174 25368417
+  l=5 n=9:  2 4 6 3 7 9 | 1 8 5   and   ... | 5 1 8
+  l=6 n=10: 2 4 5 7 3 8 10 | 1 9 6   and   ... | 6 1 9
+The last two are one family: with r >= 1 and n = r+8, run R = 4..r+3,
+a=n-4, b=n-3, c=n-2, d=n-1, e=n:
+  P = 2, R increasing, b, 3, c, e, 1, d, a
+  Q = 2, R increasing, b, 3, c, e, a, 1, d
+Hand proof (to be written up and machine-checked for r up to ~15):
+  P is sortable only if 2 has moved to stack 2 before 4 is taken;
+  Q is sortable only if 2 is still on stack 1 when 4 is taken;
+  both are sortable. They agree on the first n-3 items, and a sorter with
+  lookahead n-4 has seen only those when it must decide.
+  => c(2,l) <= l+4 for every l >= 5: no bounded lookahead sorts all
+     two-stack-sortable trains.

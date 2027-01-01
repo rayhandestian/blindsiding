@@ -12,7 +12,7 @@
 //!
 //! Independent of reference/ref.py, which is the specification.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
 use std::hash::{BuildHasherDefault, Hasher};
 
 pub const MAXK: usize = 4;
@@ -39,7 +39,6 @@ impl Hasher for Mix {
         self.0 = h;
     }
 }
-type Map<V> = HashMap<u128, V, BuildHasherDefault<Mix>>;
 type Set = HashSet<u128, BuildHasherDefault<Mix>>;
 
 #[derive(Clone, Copy)]
@@ -51,6 +50,8 @@ pub struct State {
     pub wlen: u8,
     pub win: [u8; MAXN],
     pub rem: u32,
+    /// how many values have been output since the start (not part of the key)
+    pub out: u8,
 }
 
 impl State {
@@ -63,10 +64,11 @@ impl State {
             wlen: 0,
             win: [0; MAXN],
             rem: if n == 0 { 0 } else { (1u32 << n) - 1 },
+            out: 0,
         }
     }
     #[inline]
-    fn top(&self, i: usize) -> u8 {
+    pub fn top(&self, i: usize) -> u8 {
         if self.len[i] == 0 {
             0
         } else {
@@ -74,18 +76,18 @@ impl State {
         }
     }
     #[inline]
-    fn push(&mut self, i: usize, v: u8) {
+    pub fn push(&mut self, i: usize, v: u8) {
         self.st[i][self.len[i] as usize] = v;
         self.len[i] += 1;
     }
     #[inline]
-    fn pop(&mut self, i: usize) -> u8 {
+    pub fn pop(&mut self, i: usize) -> u8 {
         self.len[i] -= 1;
         self.st[i][self.len[i] as usize]
     }
     /// Pass value 1 to the output while it is on top of a stack; relabel.
     /// Returns true if stack 1 lost an item.
-    fn normalize(&mut self) -> bool {
+    pub fn normalize(&mut self) -> bool {
         let k = self.k as usize;
         let mut touched_first = false;
         loop {
@@ -106,6 +108,7 @@ impl State {
                     }
                     self.rem >>= 1;
                     self.n -= 1;
+                    self.out += 1;
                     found = true;
                     break;
                 }
@@ -114,10 +117,20 @@ impl State {
                 break;
             }
         }
+        // The largest remaining value at the bottom of the last stack is inert:
+        // it leaves last and nothing can be placed under it.
+        let last = k - 1;
+        while self.len[last] > 0 && self.st[last][0] == self.n {
+            for b in 1..self.len[last] as usize {
+                self.st[last][b - 1] = self.st[last][b];
+            }
+            self.len[last] -= 1;
+            self.n -= 1;
+        }
         touched_first
     }
     /// Stacks only (used for the static test).
-    fn pack_stacks(&self) -> u128 {
+    pub fn pack_stacks(&self) -> u128 {
         let mut key: u128 = 0;
         let mut sh = 0;
         for i in 0..self.k as usize {
@@ -130,7 +143,7 @@ impl State {
         key
     }
     /// Stacks, window and N.
-    fn pack(&self) -> u128 {
+    pub fn pack(&self) -> u128 {
         let mut key: u128 = 0;
         let mut sh = 0;
         for i in 0..self.k as usize {
@@ -149,12 +162,97 @@ impl State {
     }
 }
 
+/// Open-addressing table of positions. Each slot holds the packed position
+/// (always nonzero) with the result in bit 127.
+pub struct Table {
+    slots: Vec<u128>,
+    mask: usize,
+    pub count: usize,
+}
+pub const RES: u128 = 1u128 << 127;
+#[inline]
+pub fn hash128(x: u128) -> u64 {
+    let a = x as u64;
+    let b = (x >> 64) as u64;
+    let mut h = a.wrapping_mul(0x9E3779B97F4A7C15) ^ b.wrapping_mul(0xC2B2AE3D27D4EB4F);
+    h ^= h >> 29;
+    h = h.wrapping_mul(0xBF58476D1CE4E5B9);
+    h ^= h >> 32;
+    h
+}
+impl Table {
+    pub fn new(bits: u32) -> Table {
+        Table { slots: vec![0u128; 1usize << bits], mask: (1usize << bits) - 1, count: 0 }
+    }
+    #[inline]
+    pub fn get(&self, key: u128) -> Option<bool> {
+        let mut i = hash128(key) as usize & self.mask;
+        loop {
+            let s = self.slots[i];
+            if s == 0 {
+                return None;
+            }
+            if s & !RES == key {
+                return Some(s & RES != 0);
+            }
+            i = (i + 1) & self.mask;
+        }
+    }
+    pub fn insert(&mut self, key: u128, val: bool) {
+        if (self.count + 1) * 10 > self.slots.len() * 7 {
+            self.grow();
+        }
+        let mut i = hash128(key) as usize & self.mask;
+        loop {
+            let s = self.slots[i];
+            if s == 0 {
+                self.slots[i] = key | if val { RES } else { 0 };
+                self.count += 1;
+                return;
+            }
+            if s & !RES == key {
+                return;
+            }
+            i = (i + 1) & self.mask;
+        }
+    }
+    fn grow(&mut self) {
+        let old = std::mem::take(&mut self.slots);
+        let nl = old.len() * 2;
+        self.slots = vec![0u128; nl];
+        self.mask = nl - 1;
+        self.count = 0;
+        for s in old {
+            if s != 0 {
+                let key = s & !RES;
+                let mut i = hash128(key) as usize & self.mask;
+                while self.slots[i] != 0 {
+                    i = (i + 1) & self.mask;
+                }
+                self.slots[i] = s;
+                self.count += 1;
+            }
+        }
+    }
+    pub fn iter(&self) -> impl Iterator<Item = (u128, bool)> + '_ {
+        self.slots.iter().filter(|&&s| s != 0).map(|&s| (s & !RES, s & RES != 0))
+    }
+}
+
+const CACHE_BITS: u32 = 23;
+
 pub struct Solver {
     pub k: usize,
     pub ell: usize,
-    pub memo: Map<bool>,
-    pub unl: Map<bool>,
+    pub memo: Table,
+    /// lossy cache of exact static results, keyed by the pattern of the stacks
+    cache: Vec<u128>,
     pub nodes: u64,
+    pub static_calls: u64,
+    pub static_nodes: u64,
+    pub hist: [u64; 16],
+    pub lost: u64,
+    pub lost_cands: u64,
 }
 
 impl Solver {
@@ -162,17 +260,22 @@ impl Solver {
         Solver {
             k,
             ell,
-            memo: Map::default(),
-            unl: Map::default(),
+            memo: Table::new(16),
+            cache: vec![0u128; 1usize << CACHE_BITS],
             nodes: 0,
+            static_calls: 0,
+            static_nodes: 0,
+            hist: [0; 16],
+            lost: 0,
+            lost_cands: 0,
         }
     }
 
     /// Can the stacks be emptied in increasing order with no more input?
-    /// Only the relative order of the items matters.
+    /// Only the relative order of the items matters, so the stacks are first
+    /// reduced to their pattern. Exact; the cache only saves time.
     pub fn unloadable(&mut self, s: &State) -> bool {
         let k = self.k;
-        // cheap necessary test: last stack has its smallest item on top, and so on down
         let last = k - 1;
         for b in 1..s.len[last] as usize {
             if s.st[last][b] > s.st[last][b - 1] {
@@ -180,50 +283,88 @@ impl Solver {
             }
         }
         let mut total = 0;
+        let mut present: u32 = 0;
         for i in 0..k {
             total += s.len[i];
+            for b in 0..s.len[i] as usize {
+                present |= 1u32 << s.st[i][b];
+            }
         }
         if total == s.len[last] {
             return true;
         }
-        let key = s.pack_stacks();
-        if let Some(&r) = self.unl.get(&key) {
-            return r;
-        }
-        // smallest item present
-        let mut m = u8::MAX;
+        // reduce to pattern
+        let mut t = *s;
+        t.wlen = 0;
         for i in 0..k {
-            for b in 0..s.len[i] as usize {
-                if s.st[i][b] < m {
-                    m = s.st[i][b];
-                }
+            for b in 0..t.len[i] as usize {
+                let v = t.st[i][b];
+                t.st[i][b] = (present & ((1u32 << v) - 1)).count_ones() as u8 + 1;
             }
         }
-        let mut res = false;
-        let mut done = false;
-        for i in 0..k {
-            if s.top(i) == m {
-                let mut t = *s;
-                t.len[i] -= 1;
-                res = self.unloadable(&t);
-                done = true;
+        self.static_calls += 1;
+        self.unload_rec(&mut t, 1)
+    }
+
+    /// Stacks hold a pattern on the values lo..; lo is the smallest present.
+    fn unload_rec(&mut self, s: &mut State, mut lo: u8) -> bool {
+        let k = self.k;
+        let last = k - 1;
+        // eager output
+        loop {
+            let mut found = false;
+            for i in 0..k {
+                if s.top(i) == lo {
+                    s.len[i] -= 1;
+                    lo += 1;
+                    found = true;
+                    break;
+                }
+            }
+            if !found {
                 break;
             }
         }
-        if !done {
-            for i in 0..k - 1 {
-                if s.len[i] > 0 {
-                    let mut t = *s;
-                    let v = t.pop(i);
-                    t.push(i + 1, v);
-                    if self.unloadable(&t) {
-                        res = true;
-                        break;
-                    }
-                }
+        let mut total = 0;
+        for i in 0..k {
+            total += s.len[i];
+        }
+        if total == s.len[last] {
+            // everything left is in the last stack, which is kept decreasing
+            return true;
+        }
+        // lo is buried in the last stack: lost
+        for b in 0..s.len[last] as usize {
+            if s.st[last][b] == lo {
+                return false;
             }
         }
-        self.unl.insert(key, res);
+        let key = s.pack_stacks() | ((lo as u128) << 120);
+        let slot = hash128(key) as usize & ((1usize << CACHE_BITS) - 1);
+        let c = self.cache[slot];
+        if c & !RES == key {
+            return c & RES != 0;
+        }
+        self.static_nodes += 1;
+        let mut res = false;
+        // moves, later stacks first
+        for i in (0..k - 1).rev() {
+            if s.len[i] == 0 {
+                continue;
+            }
+            let v = s.top(i);
+            if i + 1 == last && s.len[last] > 0 && v > s.top(last) {
+                continue; // would bury a smaller item in the last stack
+            }
+            let mut t = *s;
+            t.len[i] -= 1;
+            t.push(i + 1, v);
+            if self.unload_rec(&mut t, lo) {
+                res = true;
+                break;
+            }
+        }
+        self.cache[slot] = key | if res { RES } else { 0 };
         res
     }
 
@@ -279,24 +420,29 @@ impl Solver {
             return true;
         }
         let key = s.pack();
-        if let Some(&r) = self.memo.get(&key) {
+        if let Some(r) = self.memo.get(key) {
             return r;
         }
         self.nodes += 1;
         let cands = self.candidates(&s, false);
         let mut res = false;
-        for c in cands.iter() {
+        for (idx, c) in cands.iter().enumerate() {
             if self.adversary_fails(c) {
                 res = true;
+                self.hist[idx.min(15)] += 1;
                 break;
             }
+        }
+        if !res {
+            self.lost += 1;
+            self.lost_cands += cands.len() as u64;
         }
         self.memo.insert(key, res);
         res
     }
 
     /// True if every continuation the adversary can choose is a sorter win.
-    fn adversary_fails(&mut self, c: &State) -> bool {
+    pub fn adversary_fails(&mut self, c: &State) -> bool {
         if self.ell == 0 {
             let mut r = c.rem;
             // try large values first: they tend to be the awkward ones
@@ -348,7 +494,7 @@ impl Solver {
         self.initial(&s, w)
     }
 
-    fn initial(&mut self, s: &State, left: usize) -> bool {
+    pub fn initial(&mut self, s: &State, left: usize) -> bool {
         if left == 0 {
             return self.win(s);
         }
@@ -368,33 +514,3 @@ impl Solver {
     }
 }
 
-fn main() {
-    let args: Vec<String> = std::env::args().collect();
-    if args.len() < 4 {
-        eprintln!("usage: solver K ELL NMAX [NMIN]");
-        std::process::exit(2);
-    }
-    let k: usize = args[1].parse().unwrap();
-    let ell: usize = args[2].parse().unwrap();
-    let nmax: usize = args[3].parse().unwrap();
-    let nmin: usize = if args.len() > 4 { args[4].parse().unwrap() } else { 1 };
-    assert!(k >= 1 && k <= MAXK && nmax + k < MAXN);
-    let mut sv = Solver::new(k, ell);
-    for n in nmin..=nmax {
-        let t = std::time::Instant::now();
-        let r = sv.sorter_wins(n);
-        println!(
-            "k={} l={} n={} {} positions={} static={} secs={:.2}",
-            k,
-            ell,
-            n,
-            if r { "W" } else { "L" },
-            sv.memo.len(),
-            sv.unl.len(),
-            t.elapsed().as_secs_f64()
-        );
-        if !r {
-            break;
-        }
-    }
-}
