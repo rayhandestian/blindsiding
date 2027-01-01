@@ -36,14 +36,18 @@ the game is a finite computation, and I found nothing on it.
    and the shape generalises.
 5. A proof-number search, to find adversary wins at lengths the exhaustive
    solver cannot reach. It found one at 14 cars for three stacks, blind.
-6. Certificates: strategy tables for the small sorter wins, families of trains
-   for the adversary wins, and checkers that share no code with the solvers.
+6. Certificates: strategy tables for the small sorter wins, with a checker
+   that shares no code with the solvers, and families of trains for the
+   adversary wins, which are checked by a second game search.
 7. An independent implementation by a second instance of Claude that was given
    only [`SPEC.md`](SPEC.md) and the family files, and was not told any answer.
-   Its program turned out to be about fifteen times faster than mine, and
-   settled the 13-car case in seven minutes while mine was still running.
+   Its program turned out to be 12 to 22 times faster than mine (by the kept
+   logs, on a machine both were sharing), and settled the 13-car case in seven
+   minutes while mine was still running.
 8. A referee's reading of the proofs, and a review of the README against the
    data, each by an instance that had not seen the work ([`review/`](../review/)).
+   Both found things to fix, and the fixes were made; neither re-read the
+   result.
 
 ## Things that went wrong
 
@@ -55,8 +59,9 @@ the game is a finite computation, and I found nothing on it.
 - **The first fast solver was not fast.** It remembered every "can these stacks
   still be emptied?" answer, 27 million of them at 10 cars, and died at 11. The
   second version keeps a bounded cache instead. The third tries "do nothing"
-  first, which is the right move 97% of the time, before working out the
-  alternatives; that alone made it ten times faster.
+  first before working out the alternatives. That is the winning move in 97%
+  or more of the won positions at 9 and 10 cars (83 to 88% at 12 and 13), and it alone made
+  the solver ten times faster.
 - **A 64-bit key overflowed.** The restricted-game solver packed a train prefix
   into 64 bits, which is enough for 12 cars and was then used on 14. It reported
   the right answer for the wrong reason. It was noticed because a later step

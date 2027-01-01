@@ -1,0 +1,13 @@
+k=3 l=0 n=11 W positions=3466083 static_calls=98967243 static_nodes=36544909 secs=20.66
+exit=0
+k=3 l=1 n=10 W positions=2952395 static_calls=6391710 static_nodes=3079285 secs=2.39
+exit=0
+pns k=3 l=0 n=10 W pn=4294967295 dn=0 expansions=1103728 table=920391 secs=7.80
+exit=0
+k=3 l=1 n=11 W positions=11439942 static_calls=128501638 static_nodes=38564196 secs=28.08
+exit=0
+promise k=2 l=6 n=9 W sortable=337816 prefixes=928873 positions=3022594 build_secs=1.2 secs=3.6
+promise k=2 l=6 n=10 L sortable=3092691 prefixes=8576926 positions=3747844 build_secs=14.9 secs=18.8
+exit=0
+twins n=10 sortable=3092691 twin_pairs=0 secs=12.8
+exit=0

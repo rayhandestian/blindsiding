@@ -31,6 +31,7 @@ def values():
         v['exact_%s_%s' % (k, L)] = 'yes' if d['exact'] else 'no'
     for L, d in s['c2'].items():
         v['c2_%s' % L] = str(d['value'])
+        v['c2can_%s' % L] = str(d['value'] - 1)
     v['c2_known_up_to'] = str(max(int(L) for L in s['c2']))
     v['twins_none_up_to'] = str(s['twins_none_up_to'])
     for name, d in s['families'].items():

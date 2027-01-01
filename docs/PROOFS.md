@@ -80,8 +80,9 @@ increasing order.
 
 ## 2. The shortcuts the fast solver uses
 
-The reference solver (`reference/ref.py`) uses Lemma 2 and nothing else. The
-fast solver (`solver/`) uses three more facts.
+The reference solver (`reference/ref.py`) uses Lemma 2 and the static test (a)
+below, and nothing else; so does the engine of the web page. The fast solver
+(`solver/`) uses (a), (b) and (c).
 
 **(a) Static test.** If the items now in the stacks could not be output in
 increasing order even with nothing more arriving, the sorter has lost. (Delete
@@ -115,9 +116,11 @@ arrive; not merely the largest in the stacks.)
 (Lemma 1 one way; output it at the very end the other way.)
 
 Besides the arguments above, all three were checked by machine: the fast
-solver with the shortcuts agrees with the reference solver without them on every case both can
-do (`make crosscheck`), and with the independent checker's program
-(`review/`). See the README for how far that agreement reaches.
+solver agrees with the reference solver, which has (a) but not (b) or (c), on
+every case both can do (`make crosscheck`), and with the independent
+checker's program (`review/`). Tests of (a) against programs that do not use it
+exist only in the review folders and only for small cases (the checker's
+`plain` program, the referee's `shortcuts.py`). See the README for how far that agreement reaches.
 
 ## 3. One more stack is worth at least as much as seeing the whole train
 

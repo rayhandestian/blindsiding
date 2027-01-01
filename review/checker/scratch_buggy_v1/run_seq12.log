@@ -1,0 +1,11 @@
+W(3,0,1) = TRUE   states(cumulative)=4  time=0.00s
+W(3,0,2) = TRUE   states(cumulative)=17  time=0.00s
+W(3,0,3) = TRUE   states(cumulative)=50  time=0.00s
+W(3,0,4) = TRUE   states(cumulative)=152  time=0.00s
+W(3,0,5) = TRUE   states(cumulative)=996  time=0.00s
+W(3,0,6) = TRUE   states(cumulative)=3456  time=0.00s
+W(3,0,7) = TRUE   states(cumulative)=19307  time=0.00s
+W(3,0,8) = TRUE   states(cumulative)=89039  time=0.02s
+W(3,0,9) = TRUE   states(cumulative)=409113  time=0.12s
+W(3,0,10) = TRUE   states(cumulative)=2182206  time=1.54s
+W(3,0,11) = TRUE   states(cumulative)=13779396  time=71.01s

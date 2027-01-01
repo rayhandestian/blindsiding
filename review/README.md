@@ -20,11 +20,12 @@ other, and reported its own tables: [`checker/REPORT.md`](checker/REPORT.md).
 |---|---|---|
 | `a(1, L)`, `L = 0, 1, 2` | 3 | 3 |
 | `a(2, L)`, `L = 0..4` | 5, 6, 7, 7, 7 | 5, 6, 7, 7, 7 |
-| Three stacks, blind: sorter wins for `n = 1..13` | yes (exhaustive; 13 took about 2 h) | yes (exhaustive; 13 took under 7 min and was run three times, with two move orders and two key layouts) |
+| Three stacks, blind: sorter wins for `n = 1..13` | yes (exhaustive; 13 took 2 h 25 min) | yes (exhaustive; 13 was run three times, with two move orders and two key layouts, taking 395 s, 299 s and 1,095 s) |
 | Three stacks, `L = 1`: sorter wins for `n <= 11` | yes | yes, and also for `n = 12` |
 | Two-stack sortable trains, `n = 1..9` | 1, 2, 6, 24, 120, 720, 5018, 39374, 337816 | the same |
 | Three-stack sortable trains, `n = 7, 8` | all | all |
-| Family A (2,721 trains of 14; the 1,152 in `data/` are a subset), three stacks, blind | no sorter sorts them all | no sorter sorts them all |
+| Family A (2,721 trains of 14), three stacks, blind | no sorter sorts them all | no sorter sorts them all |
+| The 1,152 trains in `data/families/k3_l0_n14.txt`, a subset of A | no sorter sorts them all | not given to the checker; its program was run on this file during the README review and says the same (`readme-review/logs/`) |
 | Family B = `data/families/k2_l0_n5.txt` | no sorter | no sorter |
 | Family C = `pq_n9.txt`, `L = 5` / `L = 6` | no sorter / some sorter | no sorter / some sorter |
 | Family D = `k2_unsortable_n7.txt`, two stacks / three stacks | no sorter / some sorter | no sorter / some sorter |
@@ -50,8 +51,16 @@ The ones that exposed a gap (the sorter in a restricted game knows the family;
 "least n" needs monotonicity) led to the last section of `docs/SPEC.md` and to
 a sentence after Lemma 3.
 
-**It was faster.** Its solver is roughly fifteen times faster than the one in
-`solver/`. I did not copy anything from it.
+- It reported that, when it listed processes to see what was using memory, it
+  saw the command lines of other jobs on the machine (program names and
+  numeric arguments). That tells it no answer, but it is more than nothing.
+- 337,816 rests on its fast program alone; its three-stack values with one
+  item of lookahead for `n = 8..12` are from default options only; it did not
+  determine whether the trains of family A are sortable offline.
+
+**It was faster.** By the kept logs its solver is 12 to 22 times faster than
+the one in `solver/` (both on a shared machine). I did not copy anything from
+it.
 
 ## 2. A referee for the proofs (`referee/`)
 
@@ -88,5 +97,19 @@ about the version of `PROOFS.md` before these changes
 
 ## 3. A reader for the README (`readme-review/`)
 
-See [`readme-review/REPORT.md`](readme-review/REPORT.md) and the list of
-changes at its end.
+**What it was given.** The whole repository, with instructions to find every
+place where the README says more than the data and proofs support. Prompt:
+[`readme-review/PROMPT.md`](readme-review/PROMPT.md). Report:
+[`readme-review/REPORT.md`](readme-review/REPORT.md).
+
+**Verdict.** No wrong result; every marked number matches the data and every
+cheap command gives what the README says. Six serious problems in the
+hand-written sentences, among them: the README described this review before it
+existed; it said two independent programs had checked the 1,152-train list
+when the second had only seen the larger list; "what nobody checked" was
+incomplete; and one sentence in `docs/PROOFS.md` about the reference solver
+was false.
+
+**What was done.** [`readme-review/CHANGES.md`](readme-review/CHANGES.md) goes
+through the report point by point. The README was largely rewritten. The
+reviewer did not see the new version.

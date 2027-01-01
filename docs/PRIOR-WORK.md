@@ -36,7 +36,9 @@ here with a date.
   side effect.
 - **Vincent Vatter**, [An assortment of problems in permutation patterns](https://arxiv.org/abs/2602.16355)
   (2026), Question 5.4, attributed there to Waton: how long is the shortest train
-  three stacks in series cannot sort?
+  three stacks in series cannot sort? This paper is also my source for the
+  history of the offline problem; where other files say "Vatter's survey",
+  they mean it.
 - **Jay Pantone and Vincent Vatter** (2026): that length is between 17 and 21.
   Every train of length 16 is sortable, and
   6-3-12-8-17-5-2-11-7-19-14-10-4-18-13-21-16-9-20-15-1 is not. Announced in

@@ -1,4 +1,4 @@
-"""Machine check of the two-train family P_r, Q_r for two stacks (r >= 1, n = r + 8).
+"""Machine check of the two-train family P_r, Q_r for two stacks (r >= 0, n = r + 8).
 
   P = 2, 4..r+3, b, 3, c, e, 1, d, a
   Q = 2, 4..r+3, b, 3, c, e, a, 1, d        with a=n-4, b=n-3, c=n-2, d=n-1, e=n
@@ -38,9 +38,8 @@ if __name__ == '__main__':
         P, Q = trains(r)
         dP, dQ = decisions(P), decisions(Q)
         good = (dP == {'move'} and dQ == {'stay'})
-        if r >= 1:
-            ok = ok and good
+        ok = ok and good
         print('r=%d n=%d  P needs %s  Q needs %s  %s' % (r, r + 8, sorted(dP), sorted(dQ),
-              'as claimed' if good else ('(r=0 is outside the claim)' if r == 0 else 'CLAIM FAILS')), flush=True)
-    print('all r>=1 as claimed:', ok)
+              'as claimed' if good else 'CLAIM FAILS'), flush=True)
+    print('all as claimed:', ok)
     sys.exit(0 if ok else 1)

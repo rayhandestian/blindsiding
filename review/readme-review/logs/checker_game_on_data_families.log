@@ -1,0 +1,9 @@
+R(k=3,L=0,../../data/families/k3_l0_n14.txt; |F|=1152, n=14) = NO SORTER SORTS ALL OF F   stored=2013295  time=0.78s
+exit=0
+R(k=3,L=0,../checker/input/family_A.txt; |F|=2721, n=14) = NO SORTER SORTS ALL OF F   stored=3146192  time=1.36s
+exit=0
+R(k=2,L=0,../../data/families/k2_l0_n5.txt; |F|=3, n=5) = NO SORTER SORTS ALL OF F   stored=40  time=0.00s
+R(k=2,L=1,../../data/families/k2_l1_n6.txt; |F|=2, n=6) = NO SORTER SORTS ALL OF F   stored=70  time=0.00s
+R(k=2,L=4,../../data/families/pq_n8.txt; |F|=2, n=8) = NO SORTER SORTS ALL OF F   stored=178  time=0.00s
+R(k=2,L=2,../../data/families/promise_k2_l2_n7.txt; |F|=2, n=7) = NO SORTER SORTS ALL OF F   stored=106  time=0.00s
+R(k=2,L=3,../../data/families/promise_k2_l3_n7.txt; |F|=2, n=7) = NO SORTER SORTS ALL OF F   stored=156  time=0.00s

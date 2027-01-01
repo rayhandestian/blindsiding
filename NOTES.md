@@ -162,7 +162,7 @@ TODO verification of the n=14 loss: PNS and the exhaustive solver share
 lib.rs (static test, option generation with the "stack 1" shortcut). Need a
 certificate + checker that shares nothing, and a blind re-implementation.
 
-## 6. State at 16:05 UTC (for picking up after a restart)
+## 6. State at about 16:00 UTC (for picking up after a restart)
 
 Settled:
 - a(2,0)=5, a(2,1)=6, a(2,l)=7 for l>=2. Certificates in data/ (strategy tables

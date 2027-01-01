@@ -31,8 +31,20 @@ those trains; it is not claimed to be minimal.
 
 ## The long runs
 
-`results-heavy.jsonl` was produced during the session by the commands listed
-under `heavy` in `tools/run_tables.py`; their printed output is in `logs/`.
-The 13-item run took about two hours and was not repeated after later changes
-to the solver's source, none of which touch the search (`git log solver/src/lib.rs`).
-`make heavy` repeats all of them.
+`make heavy` was never run as one command. `results-heavy.jsonl` was put
+together (`tools/run_tables.py heavy --reuse-logs`) from the printed output of
+the same commands, run separately during the session and kept in `logs/`:
+
+- `solver_k3_l0_n12_n13.txt`: 12 and 13 cars, blind, three stacks. The 13-car
+  run took 2 hours 25 minutes and was made once, by a build of the solver from
+  before one later change to `solver/src/lib.rs` (the line `pub mod promise;`),
+  which does not touch the search.
+- `pns_k3_l0_n14.txt`: the proof-number search at 14 cars. Its first line
+  ("wrote 2721 trains ...") is from the extra argument that writes the trains
+  out; `make heavy` does not pass it.
+- `twins_n11_n12.txt`: the search for twins. The time printed for length 11
+  includes about 80 minutes during which the process was paused to give
+  another run the processor.
+- `pns_*_undecided.txt`: proof-number searches that ran out of budget without
+  an answer (13 cars blind; 14 and 15 cars with one car of lookahead). They
+  are not used for any result.

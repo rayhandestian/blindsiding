@@ -1,6 +1,6 @@
 // The game of docs/SPEC.md, small enough to solve in a browser.
 // A third implementation, written separately from the Python reference and
-// the Rust solver. tests/test_js.py compares it with the tables in data/.
+// the Rust solver. tests/test_js.py compares it with the reference solver.
 //
 // A position is { stacks: [[..],[..]], out: j, window: [..], hidden: [..] }.
 // Stacks are listed bottom first. `out` values (1..out) have left.

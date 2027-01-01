@@ -2,7 +2,7 @@
 #
 #   make            build, run the tests, rebuild the quick tables (about 2 minutes)
 #   make medium     the tables that take a few minutes each
-#   make heavy      the long runs (hours; 4 GB of memory)
+#   make heavy      the long runs (many hours; 5 GB of memory)
 #   make check      confirm that the tables in data/ are what the programs produce
 #
 # Needs: Rust (cargo), Python 3 with pytest. No other packages.
