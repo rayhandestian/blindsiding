@@ -1,0 +1,33 @@
+# Predictions, written before the runs that test them
+
+Each block is committed before the corresponding computation is run.
+The git history is the evidence for the order. Outcomes are filled in afterwards
+and never edited away; a wrong prediction stays on the page.
+
+Definitions are in NOTES.md section 1: a(k,l) is the least train length at which
+an adversary beats every sorter that has k stacks in series and sees l items
+ahead; b(k) is the same with the whole train visible; c(k,l) is a(k,l) when the
+adversary has to present a train that is sortable offline.
+
+## Block 1 (2027-01-01, before any game value was computed)
+
+Known before the run, by argument, not prediction:
+- a(1,l) = 3 for every l.
+- a(k,0) >= 2^k + 1 (value-split strategy), a(k,l) <= b(k), b(2) = 7.
+  So a(2,l) is 5, 6 or 7 for every l, and a(2,l) = 7 for l >= 5.
+
+Predictions:
+
+| id | statement | my confidence |
+|----|-----------|---------------|
+| P1 | a(2,0) = 5 | 70% |
+| P2 | a(2,1) = 6 | 50% |
+| P3 | a(2,2) = 6 and a(2,3) = 7 | 35% |
+| P4 | a(3,0) = 9, i.e. the value-split bound 2^k + 1 is exact for blind sorters at k = 3 | 50% |
+| P5 | a(3,1) = 11 (pattern guess 2*a(2,1) - 1) | 25% |
+| P6 | c(2,l) is finite for every l I can reach (no bounded lookahead sorts all two-stack-sortable trains), and c(2,l) <= l + 6 | 60% |
+| P7 | a(k,l) is nondecreasing in l and in k in everything computed (this should be provable; listed as a check on the code) | 97% |
+
+## Outcomes
+
+(to be filled in)
