@@ -1,0 +1,2 @@
+wrote 2721 trains to ../scratch/fam_k3l0n14.txt
+pns k=3 l=0 n=14 L pn=0 dn=4294967295 expansions=40238833 table=32272137 secs=187.31

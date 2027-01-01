@@ -44,4 +44,22 @@ Predictions:
 - P3 WRONG: a(2,2) = 7, not 6. Two items of lookahead are as good as the whole train for two stacks.
 - P4 WRONG: a(3,0) >= 11 (reference solver: sorter wins at n = 9 and n = 10).
 
-(more to be filled in)
+- P5 WRONG: a(3,1) is at least 14, not 11 (it is at least a(3,0)).
+- P6 right as far as computed: c(2,l) is finite for every l and at most l + 5;
+  for l >= 4 it is at most l + 4, and that is now a theorem (PROOFS.md, Theorem C).
+- P7 right in everything computed; it is Lemma 3 in PROOFS.md.
+- P8 WRONG: a(3,0) = 14, not 11. The sorter wins at 11, 12 and 13.
+- P9 WRONG: a(3,1) >= 14.
+- P10 not tested: nothing is known about a(3,l) for l >= 1 beyond a(3,l) >= 14.
+- P11 right: no mismatch on any whole game both solvers can do, nor on 4,000
+  random mid-game positions. (The restricted-game solver did have a bug, a
+  64-bit key used for trains longer than 12; it was found through a crash,
+  not through a wrong answer in any recorded result.)
+
+Score for the eleven: 5 right (P1, P2, P6, P7, P11), 5 wrong (P3, P4, P5, P8,
+P9), 1 untested (P10). Every wrong one underestimated the sorter.
+
+No predictions were written for the later runs (the promise version beyond
+l = 6, the twins searches, the proof-number searches). Those results were not
+predicted in advance and should be read that way.
+

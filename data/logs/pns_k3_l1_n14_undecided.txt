@@ -1,0 +1,1 @@
+pns k=3 l=1 n=14 ? pn=393 dn=14483202 expansions=80000000 table=63891810 secs=6660.61

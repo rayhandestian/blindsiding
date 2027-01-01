@@ -113,8 +113,9 @@ not checked by a human):
 **Computed, by exhaustive search only:**
 
 - `k = 3`, blind: the sorter wins at every length up to
-  <!--v:can_3_0-->13<!--/v-->. Lengths up to 12 were confirmed by an independent
-  program; length 13 was not (see below).
+  <!--v:can_3_0-->13<!--/v-->. Two programs that share no code say so: the Rust
+  solver here (about two hours for length 13) and the independent checker's
+  (under seven minutes).
 - The promise values for `L <= 6` and the absence of twins up to length
   <!--v:twins_none_up_to-->12<!--/v-->.
 
@@ -156,9 +157,14 @@ not checked by a human):
 ## What nobody checked
 
 - No human has read the proofs or the code.
-- The statement that a blind sorter with three stacks can sort every train of
-  13 cars rests on one program (the Rust exhaustive search, run twice). The
-  independent checker's program stopped at 12.
+- The sorter's wins with three stacks are too large to have certificates.
+  For 13 cars they rest on two exhaustive searches by programs that share no
+  code, and on nothing else. Both programs were written by instances of the
+  same model from the same one-page definition, so a mistake in reading that
+  definition that both made would not show.
+- The independent checker could confirm "no blind sorter sorts the listed
+  trains of 14 cars" only with one of its shortcuts switched on (the same
+  static test the Rust solver uses). With it off, its run did not finish.
 - "17 to 21" for three stacks with the whole train visible is Pantone and
   Vatter's announced result. I did not verify it and have not seen a paper.
 - The search for earlier work was two rounds of web search. See

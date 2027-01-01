@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Run the solvers and write their results to data/.
 
-usage: run_tables.py TIER [TIER ...]      TIER is quick, medium or heavy
+usage: run_tables.py TIER [TIER ...] [--reuse-logs]     TIER is quick, medium or heavy
+
+With --reuse-logs, a long run whose printed output is already in data/logs/ is
+read from there instead of being run again.
 
 Each tier is a list of commands. Every line a program prints is parsed into a
 record; the records of a tier go to data/results-TIER.jsonl, sorted, without
@@ -62,16 +65,16 @@ TIERS = {
     'medium': [
         ('solver', ['3', '0', '11', '11'], {'STORE_MIN': '3'}),
         ('solver', ['3', '1', '10', '10'], {}),
+        ('solver', ['3', '1', '11', '11'], {'STORE_MIN': '3'}),
         ('pns', ['3', '0', '10', '100000000'], {}),
         ('promise', ['2', '6', '10', '9'], {}),
         ('twins', ['10', '10'], {}),
     ],
+    # The long runs. Their printed output is kept in data/logs/ under the name given.
     'heavy': [
-        ('solver', ['3', '0', '12', '12'], {'STORE_MIN': '4'}),
-        ('solver', ['3', '0', '13', '13'], {'STORE_MIN': '4'}),
-        ('solver', ['3', '1', '11', '11'], {'STORE_MIN': '3'}),
-        ('pns', ['3', '0', '14', '100000000'], {}),
-        ('twins', ['11', '12'], {}),
+        ('solver', ['3', '0', '13', '12'], {'STORE_MIN': '4', 'STATS': '1'}, 'solver_k3_l0_n12_n13.txt'),
+        ('pns', ['3', '0', '14', '100000000'], {}, 'pns_k3_l0_n14.txt'),
+        ('twins', ['11', '12'], {}, 'twins_n11_n12.txt'),
     ],
 }
 
@@ -116,18 +119,30 @@ def parse(program, line):
 
 def run_tier(tier):
     records, timings = [], []
-    for program, args, env in TIERS[tier]:
+    reuse = '--reuse-logs' in sys.argv
+    for entry in TIERS[tier]:
+        program, args, env = entry[:3]
+        logname = entry[3] if len(entry) > 3 else None
+        logpath = os.path.join(ROOT, 'data', 'logs', logname) if logname else None
         e = dict(os.environ)
         e.update(env)
         t0 = time.time()
         cmd = [os.path.join(BIN, program)] + args
         label = ' '.join([program] + [os.path.relpath(a, ROOT) if os.path.isabs(a) else a for a in args])
-        print('running', label, flush=True)
-        out = subprocess.run(cmd, capture_output=True, text=True, env=e)
-        if out.returncode not in (0,):
-            print(out.stdout, out.stderr)
-            raise SystemExit('failed: ' + label)
-        for line in out.stdout.splitlines():
+        if reuse and logpath and os.path.exists(logpath):
+            print('reading', os.path.relpath(logpath, ROOT), 'for', label, flush=True)
+            stdout = open(logpath).read()
+        else:
+            print('running', label, flush=True)
+            out = subprocess.run(cmd, capture_output=True, text=True, env=e)
+            if out.returncode not in (0,):
+                print(out.stdout, out.stderr)
+                raise SystemExit('failed: ' + label)
+            stdout = out.stdout
+            if logpath:
+                os.makedirs(os.path.dirname(logpath), exist_ok=True)
+                open(logpath, 'w').write(stdout)
+        for line in stdout.splitlines():
             p = parse(program, line)
             if p:
                 rec, tim = p
@@ -150,6 +165,6 @@ def run_tier(tier):
 
 
 if __name__ == '__main__':
-    tiers = sys.argv[1:] or ['quick']
+    tiers = [a for a in sys.argv[1:] if not a.startswith('--')] or ['quick']
     for t in tiers:
         run_tier(t)
