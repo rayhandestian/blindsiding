@@ -63,3 +63,17 @@ No predictions were written for the later runs (the promise version beyond
 l = 6, the twins searches, the proof-number searches). Those results were not
 predicted in advance and should be read that way.
 
+
+## Block 3: how much of the 14-car list is needed (written 1 January 2027, 18:03 UTC)
+
+Written before the run that tests it, and after these were already seen, so
+it is not a blind guess: of six single trains removed at random from the
+1,152-train list, five removals let a sorter win and one did not; removing any
+one of eight consecutive blocks of 144 trains lets a sorter win; so does
+removing a random 1%.
+
+| # | Prediction | Confidence |
+|---|---|---|
+| P12 | Between 120 and 300 of the 1,152 trains can each be removed alone without letting a sorter win (six samples say about one in six) | 70% |
+| P13 | Removing trains greedily, one at a time in file order, while no sorter wins, ends with a list of 950 to 1,100 trains | 60% |
+| P14 | The external verifier (`review/external-verifier/`) and the Rust restricted solver give the same answer on every list on which both are run | 95% |
