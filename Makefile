@@ -29,7 +29,7 @@ heavy: build
 
 # strategy tables for the small cases the sorter wins, and their check
 strategies:
-	for c in "1 0 2" "2 0 4" "2 1 5" "2 2 6" "3 0 6" "3 1 6"; do set -- $$c; \
+	for c in "1 0 2" "1 1 2" "2 0 4" "2 1 5" "2 2 6" "3 0 6" "3 1 6"; do set -- $$c; \
 	  $(PY) reference/strategy.py $$1 $$2 $$3 data/strategies/k$$1_l$$2_n$$3.json; done
 	$(PY) tools/verify_strategy.py data/strategies/*.json
 
