@@ -2,6 +2,7 @@
 {"file": "data/families/k2_l1_n6.txt", "game": "family", "k": 2, "lookahead": 1, "n": 6, "program": "family", "sorter_wins": false, "trains": 2}
 {"file": "data/families/k2_unsortable_n7.txt", "game": "family", "k": 2, "lookahead": 2, "n": 7, "program": "family", "sorter_wins": false, "trains": 1}
 {"file": "data/families/k3_l0_n14.txt", "game": "family", "k": 3, "lookahead": 0, "n": 14, "program": "family", "sorter_wins": false, "trains": 1152}
+{"file": "data/families/k3_l0_n14_min.txt", "game": "family", "k": 3, "lookahead": 0, "n": 14, "program": "family", "sorter_wins": false, "trains": 865}
 {"file": "data/families/pq_n8.txt", "game": "family", "k": 2, "lookahead": 4, "n": 8, "program": "family", "sorter_wins": false, "trains": 2}
 {"file": "data/families/pq_n9.txt", "game": "family", "k": 2, "lookahead": 5, "n": 9, "program": "family", "sorter_wins": false, "trains": 2}
 {"file": "data/families/promise_k2_l2_n7.txt", "game": "family", "k": 2, "lookahead": 2, "n": 7, "program": "family", "sorter_wins": false, "trains": 2}

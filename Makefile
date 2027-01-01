@@ -4,6 +4,8 @@
 #   make medium     the tables that take a few minutes each
 #   make heavy      the long runs (about three hours; 5 GB of memory)
 #   make check      confirm that the tables in data/ are what the programs produce
+#   make shrink     redo the shrinking of the 14-car list (about 40 minutes)
+#   make external   build and run the outside verifier in review/external-verifier/ (needs g++)
 #
 # Needs: Rust (cargo), Python 3 with pytest. No other packages.
 
@@ -44,8 +46,19 @@ crosscheck: build
 readme:
 	$(PY) tools/fill_readme.py
 
+# which trains of the 14-car list are needed (about 30 minutes on two cores),
+# then a direct check that no train can be dropped from what is left (8 minutes)
+shrink: build
+	$(PY) tools/shrink_family.py 3 0 data/families/k3_l0_n14.txt data/shrink_k3_l0_n14.json data/families/k3_l0_n14_min.txt
+	$(PY) tools/check_minimal.py 3 0 data/families/k3_l0_n14_min.txt
+
+# the verifier that was sent in from outside (needs g++): build it, run it on
+# its embedded copy of the 14-car list, compare it with the Rust solver on subsets
+external: build
+	sh review/external-verifier/run.sh
+
 # rebuild the quick tables into a scratch directory and compare with data/
 check: build
 	$(PY) tools/check_data.py
 
-.PHONY: all build test quick medium heavy strategies pq crosscheck readme check
+.PHONY: all build test quick medium heavy strategies pq crosscheck readme check shrink external

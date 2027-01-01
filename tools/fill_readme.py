@@ -38,6 +38,8 @@ def values():
         v['family_%s' % name.replace('.txt', '')] = commas(d['trains'])
     for n, c in s['sortable_counts_k2'].items():
         v['sortable2_%s' % n] = commas(c)
+    for field, val in s.get('shrink_k3_l0_n14', {}).items():
+        v['shrink_%s' % field] = commas(val)
     for field, val in s.get('crosscheck', {}).items():
         v['crosscheck_%s' % field] = commas(val)
     for name, d in s['big_runs'].items():

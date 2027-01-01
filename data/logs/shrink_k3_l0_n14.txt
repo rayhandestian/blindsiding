@@ -1,0 +1,2 @@
+phase A: 315 of 1152 can be removed alone (1197s)
+phase B: removed 287, kept 865 (659s)

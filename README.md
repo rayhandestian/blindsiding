@@ -59,8 +59,11 @@ longest train that can always be sorted?**
    code; there is no smaller certificate.* Not every train of
    <!--v:cannot_3_0-->14<!--/v--> can: there is a list of
    <!--v:family_k3_l0_n14-->1,152<!--/v--> trains of 14 cars that no blind
-   yardmaster can sort all of. *Computed; the list is the certificate (it is
-   not the shortest possible list).* If the announced 16 to 20 for the
+   yardmaster can sort all of. *Computed; the list is the certificate.*
+   (Added later: <!--v:shrink_kept-->865<!--/v--> of those trains are enough,
+   and no part of the list with fewer than
+   <!--v:shrink_needed_in_every_sublist-->837<!--/v--> trains is. See
+   [Added after publication](#added-after-publication).) If the announced 16 to 20 for the
    all-seeing yardmaster is right, blindness costs between 3 and 7 cars at
    three sidings.
 4. **One more siding makes up for being blind.** Measured by the longest train
@@ -144,7 +147,9 @@ where the referee found gaps, and not re-read by a referee after that.
   shares code with the search that produced the list) and by the independent
   checker's program. The checker itself was given the 2,721-train list that
   the 1,152 were cut from; its program was run on the 1,152 during the README
-  review (`review/readme-review/logs/`).
+  review (`review/readme-review/logs/`). Since publication a third program,
+  sent in from outside and using no static test, says the same
+  ([`review/external-verifier/`](review/external-verifier/)).
 
 **Computed, by exhaustive search only:**
 
@@ -166,7 +171,40 @@ where the referee found gaps, and not re-read by a referee after that.
   twins do not exist).
 - I have no guess for three sidings with lookahead.
 
+## Added after publication
+
+*1 January 2027, about 19:00 UTC, two and a half hours after the first version was pushed.*
+
+**An outside program confirms the 14-car list without the static test.** See
+the new entry under [How it was checked](#how-it-was-checked) and
+[`review/external-verifier/`](review/external-verifier/).
+
+**How much of the list is needed.** The list of
+<!--v:shrink_trains-->1,152<!--/v--> was described at publication as "not the
+shortest possible list". Measured now (`make shrink`):
+
+- <!--v:shrink_needed_in_every_sublist-->837<!--/v--> of the trains are each
+  indispensable: take any one of them away and some blind yardmaster sorts all
+  the rest. So every part of the list that still defeats all yardmasters
+  contains these, and has at least that many trains.
+- The other <!--v:shrink_removable_alone-->315<!--/v--> can each be removed
+  alone, but not all together. Removing them one at a time, in file order, for
+  as long as no yardmaster wins, leaves
+  <!--v:shrink_kept-->865<!--/v--> trains:
+  `data/families/k3_l0_n14_min.txt`. No single train can be removed from that
+  list. *Computed by the Rust solver; that the 865 defeat every yardmaster is
+  confirmed by the independent checker's program and by the outside verifier,
+  and that no single train can be dropped by the Rust solver and the
+  independent checker's program, each on all 865 removals.*
+
+So the shortest part of this list that works has between 837 and 865 trains.
+This says nothing about lists of 14-car trains that are not part of this one;
+a quite different and much shorter list may exist. The list of 1,152 stays as
+the published certificate because it is the one all earlier checks refer to.
+
 ## How it was checked
+
+
 
 - **Three implementations of the rules in this repository.** A slow reference
   solver in Python (`reference/`), a fast solver in Rust (`solver/`) and the
@@ -204,6 +242,12 @@ where the referee found gaps, and not re-read by a referee after that.
   the list of what was changed are in
   [`review/readme-review/`](review/readme-review/). The summary of all three is
   [`review/README.md`](review/README.md).
+- **A verifier from outside** (added after publication). A C++ program that
+  checks the 14-car list arrived through the repository owner, signed as the
+  work of an OpenAI Codex model. It was read, run twice, run under sanitizers,
+  and tested on 33 lists where the answer goes both ways; it agrees with the
+  two programs above on all of them. Details, and what is not known about
+  where it came from: [`review/external-verifier/`](review/external-verifier/).
 - **The marked numbers in this README are filled in from the data** by
   `tools/fill_readme.py`, and `make test` fails if they differ.
 
@@ -217,11 +261,23 @@ where the referee found gaps, and not re-read by a referee after that.
   code, and on nothing else. Both programs were written by instances of the
   same model from the same one-page definition, so a mistake in reading that
   definition that both made would not show.
-- Every program here, and the independent checker's fast program, uses the
-  same static test (a position is lost if the cars already in the machine
-  could not leave in order even with nothing more arriving). It is a one-line
-  consequence of Lemma 1, but the 14-car result has not been confirmed without
-  it: with it switched off, the checker's run did not finish.
+- Every program written in this session uses the same static test (a
+  position is lost if the cars already in the machine could not leave in order
+  even with nothing more arriving). *At publication this line said that the
+  14-car result had not been confirmed without it. It now has been, by the
+  verifier in [`review/external-verifier/`](review/external-verifier/).* The
+  13-car result has not: both searches behind it use the test.
+- The outside verifier came with a note signed as an OpenAI Codex model. Who
+  or what wrote it is not verified. Its run is reproduced here; the note's
+  other claims (the two-siding values, the trains of Theorem C up to length
+  100) came without code and were not checked.
+- All three programs that check the 14-car result check the same list, and
+  the list came from this repository's own search. No program other than that
+  search has found such a list.
+- Whether 14-car lists much shorter than
+  <!--v:shrink_kept-->865<!--/v--> exist. The bound of
+  <!--v:shrink_needed_in_every_sublist-->837<!--/v--> is only about parts of
+  this one list.
 - The entries for `L = 7` and `8` in the second table depend on one program's
   search for twins, run once. A search at length 12 was started and stopped
   after about 80 minutes of processor time without having finished.
@@ -248,6 +304,14 @@ fails at 6 cars" (it takes 7), and four guesses for three sidings, among them 9
 is <!--v:cannot_3_0-->14<!--/v-->. The later runs (the promise version beyond
 `L = 6`, the twins, the search at 14 cars) had no predictions.
 
+Three more were written before the shrinking of the 14-car list, after a few
+samples had been seen. Two were wrong, this time in the other direction: I
+expected that at most 300 trains could be removed singly
+(<!--v:shrink_removable_alone-->315<!--/v--> can) and that at least 950 would
+be left at the end (<!--v:shrink_kept-->865<!--/v--> were). The third, that the
+outside verifier and the Rust solver would agree on every list given to both,
+was right.
+
 ## Earlier work and what is new
 
 [docs/PRIOR-WORK.md](docs/PRIOR-WORK.md) has the list with links. In short:
@@ -270,6 +334,8 @@ make            # build, tests, quick tables: about 2 minutes
 make medium     # lengths 10 and 11: a few minutes
 make heavy      # lengths 12 and 13, the search at 14, twins of length 11: about three hours, 5 GB
 make check      # re-run the quick tables and compare with data/ byte for byte
+make shrink     # which trains of the 14-car list are needed: about 40 minutes
+make external   # build and run the outside verifier (needs g++): about 7 minutes
 ```
 
 Check a certificate without building anything:
@@ -290,10 +356,13 @@ python3 reference/family_pq.py 14
 | `solver/` | the fast solver: exhaustive, proof-number, promise, twins, families |
 | `tools/` | strategy verifier, table runner, README filler, figure |
 | `data/` | results as printed by the programs, strategies, families, logs |
-| `review/` | the independent checker, the referee, the README review |
+| `review/` | the independent checker, the referee, the README review, the outside verifier |
 | `docs/index.html`, `docs/game.js` | the playable page |
 | `NOTES.md`, `PREDICTIONS.md` | working notes and predictions, as kept during the session |
 
 ## Licence
 
 MIT for the code, CC BY 4.0 for the text and data. See [LICENSE](LICENSE).
+The one file not written here, `review/external-verifier/check-blindsiding.cpp`,
+says in its header that its code is released under CC0 1.0; the list of trains
+inside it is this repository's.

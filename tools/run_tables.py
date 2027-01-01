@@ -61,6 +61,7 @@ TIERS = {
         ('family', ['2', '4', os.path.join(FAM, 'pq_n8.txt')], {}),
         ('family', ['2', '5', os.path.join(FAM, 'pq_n9.txt')], {}),
         ('family', ['3', '0', os.path.join(FAM, 'k3_l0_n14.txt')], {}),
+        ('family', ['3', '0', os.path.join(FAM, 'k3_l0_n14_min.txt')], {}),
     ],
     'medium': [
         ('solver', ['3', '0', '11', '11'], {'STORE_MIN': '3'}),

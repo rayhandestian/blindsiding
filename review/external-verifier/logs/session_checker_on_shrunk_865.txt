@@ -1,0 +1,1 @@
+R(k=3,L=0,scratch/k3_l0_n14_min.txt; |F|=865, n=14) = NO SORTER SORTS ALL OF F   stored=1821574  time=0.80s

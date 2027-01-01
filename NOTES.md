@@ -217,3 +217,26 @@ Open, if anyone picks this up:
   with one car ahead is perhaps ten hours for it.
 - twins of length 12 and beyond; or a proof that twins never exist.
 - a direct (certificate-free) confirmation that the adversary wins at 14.
+
+## 8. After publication (1 January, 18:00 to 19:00 UTC)
+
+- The owner passed on a C++ verifier for the 14-car list with a note signed
+  "OpenAI Codex GPT-6.3 Astra". Origin unverifiable from here. Read it, ran it
+  as an unprivileged user with no network (the owner's rule for outside code):
+  output identical to the note's figures, 21 s. No static test in it, so the
+  gap "14 cars never confirmed without the static test" is closed. Kept
+  unmodified in review/external-verifier/ with logs and a rerun script.
+- Controls: 32 subsets of the list plus the shrunk list; external verifier,
+  Rust `family` and review/checker/game.cpp agree on all (31 sorter wins, 2
+  losses).
+- Shrinking (tools/shrink_family.py, 31 min): 315 of 1,152 removable alone,
+  837 needed in every losing sublist, greedy pass leaves 865
+  (data/families/k3_l0_n14_min.txt). Direct single-deletion check of the 865
+  by Rust (tools/check_minimal.py) and by the checker's game.cpp: none can go.
+- Predictions P12 to P14 were committed first (a91e0c1); P12 and P13 wrong.
+- No reply was sent to anyone. The note's other claims (two-stack values,
+  Theorem C to length 100, a slow-ants simulation) came without code and were
+  not looked into.
+- The note suggests three questions: do twins exist; can the list be made
+  much smaller; a general theory of lookahead against extra stacks. The
+  second is answered above only for sublists of this list.

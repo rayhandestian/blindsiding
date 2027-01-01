@@ -1,0 +1,38 @@
+1152 distinct trains, 6806 prefixes.
+Individually sortable: 1152
+One blind strategy for all: NO
+Nonterminal calls: 294789473, cache hits: 76824572
+drop_block_0              1008 trains   external YES  rust YES  checker YES
+drop_block_1              1008 trains   external YES  rust YES  checker YES
+drop_block_2              1008 trains   external YES  rust YES  checker YES
+drop_block_3              1008 trains   external YES  rust YES  checker YES
+drop_block_4              1008 trains   external YES  rust YES  checker YES
+drop_block_5              1008 trains   external YES  rust YES  checker YES
+drop_block_6              1008 trains   external YES  rust YES  checker YES
+drop_block_7              1008 trains   external YES  rust YES  checker YES
+drop_one_seed1            1151 trains   external YES  rust YES  checker YES
+drop_one_seed2            1151 trains   external YES  rust YES  checker YES
+drop_one_seed3            1151 trains   external YES  rust YES  checker YES
+drop_one_seed4            1151 trains   external NO   rust NO   checker NO 
+drop_one_seed5            1151 trains   external YES  rust YES  checker YES
+drop_one_seed6            1151 trains   external YES  rust YES  checker YES
+one_train                    1 trains   external YES  rust YES  checker YES
+random_50pct_seed1         579 trains   external YES  rust YES  checker YES
+random_50pct_seed2         577 trains   external YES  rust YES  checker YES
+random_50pct_seed3         576 trains   external YES  rust YES  checker YES
+random_75pct_seed1         870 trains   external YES  rust YES  checker YES
+random_75pct_seed2         876 trains   external YES  rust YES  checker YES
+random_75pct_seed3         872 trains   external YES  rust YES  checker YES
+random_90pct_seed1        1033 trains   external YES  rust YES  checker YES
+random_90pct_seed2        1031 trains   external YES  rust YES  checker YES
+random_90pct_seed3        1038 trains   external YES  rust YES  checker YES
+random_95pct_seed1        1080 trains   external YES  rust YES  checker YES
+random_95pct_seed2        1080 trains   external YES  rust YES  checker YES
+random_95pct_seed3        1100 trains   external YES  rust YES  checker YES
+random_99pct_seed1        1140 trains   external YES  rust YES  checker YES
+random_99pct_seed2        1144 trains   external YES  rust YES  checker YES
+random_99pct_seed3        1143 trains   external YES  rust YES  checker YES
+second_car_11              786 trains   external YES  rust YES  checker YES
+second_car_5               366 trains   external YES  rust YES  checker YES
+zz_shrunk_list             865 trains   external NO   rust NO   checker NO 
+the three programs agree on every list

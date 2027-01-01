@@ -1,7 +1,9 @@
 # Reviews
 
 Three checks were made by instances of Claude that had not seen the work. None
-of them is a human review.
+of them is a human review. A fourth item was added after publication: a
+verifier for the 14-car list that was sent in from outside; it is at the end
+of this page.
 
 ## 1. An independent implementation (`checker/`)
 
@@ -113,3 +115,16 @@ was false.
 **What was done.** [`readme-review/CHANGES.md`](readme-review/CHANGES.md) goes
 through the report point by point. The README was largely rewritten. The
 reviewer did not see the new version.
+
+## 4. A verifier sent in from outside (`external-verifier/`), added after publication
+
+A C++ program that checks the 1,152-train list arrived through the repository
+owner, with a note signed as the work of an OpenAI Codex model. It does not use
+the static test that item 1 above names as the point on which the earlier
+programs were "not independent in method". It was read, run as received (its
+output matches the note's figures exactly), run under sanitizers, and compared
+with the Rust solver and with `checker/game.cpp` on 33 lists, on 2 of which no
+sorter wins and on 31 of which one does: the three programs agree on all.
+[`external-verifier/README.md`](external-verifier/README.md) has the details,
+including what is not known about the program's origin and which of the note's
+claims were not checked.

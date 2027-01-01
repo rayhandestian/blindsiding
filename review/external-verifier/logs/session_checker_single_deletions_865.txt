@@ -1,0 +1,1 @@
+single deletions: 865; sorter wins after deletion: 865; still losing: 0

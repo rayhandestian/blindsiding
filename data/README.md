@@ -23,11 +23,21 @@ Everything here is produced by the programs in this repository.
 | `promise_k2_l3_n7.txt` | 2 | 3 | both are sortable; no sorter seeing three ahead sorts both |
 | `pq_n8.txt`, `pq_n9.txt` | 2 | 4, 5 | the trains P and Q of Theorem C for r = 0 and r = 1 |
 | `k3_l0_n14.txt` | 3 | 0 | no blind sorter sorts all 1,152 |
+| `k3_l0_n14_min.txt` | 3 | 0 | 865 of the 1,152; no blind sorter sorts them all, and with any one removed some sorter does |
 
 The small families were shrunk until no train could be dropped
 (`solver/src/bin/family.rs`). The family of 1,152 was read off a proof-number
 search (2,721 trains) and shrunk once by re-solving the game restricted to
 those trains; it is not claimed to be minimal.
+
+`k3_l0_n14_min.txt` and `shrink_k3_l0_n14.json` were made afterwards by
+`tools/shrink_family.py` (`make shrink`; its printed output is
+`logs/shrink_k3_l0_n14.txt`). The JSON lists, by line number in
+`k3_l0_n14.txt`, the 315 trains that can each be removed alone and the 287 of
+them that were removed one after another in file order. The other 837 trains
+are in every part of the list that defeats all sorters, so such a part has
+between 837 and 865 trains. `logs/check_minimal_k3_l0_n14_min.txt` is the
+direct check that no single train can be removed from the 865.
 
 ## The long runs
 

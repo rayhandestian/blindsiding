@@ -42,3 +42,30 @@ def test_promise_solver_agrees_with_reference():
 def test_big_family_with_fast_restricted_solver():
     out = subprocess.run([BIN + '/family', '3', '0', 'data/families/k3_l0_n14.txt'], capture_output=True, text=True).stdout
     assert 'no sorter sorts them all' in out
+
+
+def test_shrunk_family():
+    import json
+    big = [l.strip() for l in open('data/families/k3_l0_n14.txt') if l.strip()]
+    small = [l.strip() for l in open('data/families/k3_l0_n14_min.txt') if l.strip()]
+    rec = json.load(open('data/shrink_k3_l0_n14.json'))
+    gone = set(rec['removed_greedily_lines'])
+    assert small == [t for i, t in enumerate(big, 1) if i not in gone]
+    assert len(small) == rec['kept'] and gone <= set(rec['removable_alone_lines'])
+    out = subprocess.run([BIN + '/family', '3', '0', 'data/families/k3_l0_n14_min.txt'], capture_output=True, text=True).stdout
+    assert 'no sorter sorts them all' in out
+    # dropping one more train lets a sorter win (spot check; `make shrink` checks all)
+    for i in (0, 400, 864):
+        p = '/tmp/_one_less.txt'
+        open(p, 'w').write('\n'.join(small[:i] + small[i + 1:]) + '\n')
+        out = subprocess.run([BIN + '/family', '3', '0', p], capture_output=True, text=True).stdout
+        assert 'SOME SORTER SORTS THEM ALL' in out
+
+
+def test_external_verifier_carries_the_published_list():
+    src = open('review/external-verifier/check-blindsiding.cpp').read()
+    start = src.index('R"TRAINS(\n') + len('R"TRAINS(\n')
+    assert src[start:src.index(')TRAINS"')] == open('data/families/k3_l0_n14.txt').read()
+    import hashlib
+    digest = hashlib.sha256(src.encode()).hexdigest()
+    assert digest in open('review/external-verifier/README.md').read()

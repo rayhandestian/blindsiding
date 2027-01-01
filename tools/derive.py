@@ -99,6 +99,13 @@ def main():
             big[key] = {x: t[x] for x in ('positions_stored', 'expansions', 'table', 'secs') if x in t}
     s['big_runs'] = big
 
+    sh = os.path.join(ROOT, 'data', 'shrink_k3_l0_n14.json')
+    if os.path.exists(sh):
+        d = json.load(open(sh))
+        s['shrink_k3_l0_n14'] = {'trains': d['trains'], 'removable_alone': d['removable_alone'],
+                                 'needed_in_every_sublist': d['trains'] - d['removable_alone'],
+                                 'kept': d['kept']}
+
     cc = os.path.join(ROOT, 'data', 'crosscheck.json')
     if os.path.exists(cc):
         s['crosscheck'] = json.load(open(cc))

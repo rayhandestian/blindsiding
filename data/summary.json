@@ -96,6 +96,13 @@
    "n": 14,
    "trains": 1152
   },
+  "k3_l0_n14_min.txt": {
+   "beats_every_sorter": true,
+   "k": 3,
+   "lookahead": 0,
+   "n": 14,
+   "trains": 865
+  },
   "pq_n8.txt": {
    "beats_every_sorter": true,
    "k": 2,
@@ -191,6 +198,12 @@
    "exact": false,
    "sorter_wins_up_to": 8
   }
+ },
+ "shrink_k3_l0_n14": {
+  "kept": 865,
+  "needed_in_every_sublist": 837,
+  "removable_alone": 315,
+  "trains": 1152
  },
  "sortable_counts_k2": {
   "1": 1,

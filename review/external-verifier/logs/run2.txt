@@ -1,0 +1,4 @@
+1152 distinct trains, 6806 prefixes.
+Individually sortable: 1152
+One blind strategy for all: NO
+Nonterminal calls: 294789473, cache hits: 76824572

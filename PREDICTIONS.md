@@ -77,3 +77,16 @@ removing a random 1%.
 | P12 | Between 120 and 300 of the 1,152 trains can each be removed alone without letting a sorter win (six samples say about one in six) | 70% |
 | P13 | Removing trains greedily, one at a time in file order, while no sorter wins, ends with a list of 950 to 1,100 trains | 60% |
 | P14 | The external verifier (`review/external-verifier/`) and the Rust restricted solver give the same answer on every list on which both are run | 95% |
+
+### Outcomes of block 3 (18:50 UTC)
+
+- P12 WRONG, narrowly: 315 trains can each be removed alone, not 120 to 300.
+- P13 WRONG: the greedy pass kept 865, not 950 to 1,100. Nearly all of the
+  trains that can be removed alone (287 of 315) can be removed together.
+- P14 right: the external verifier, the Rust restricted solver and also the
+  session's independent checker program agree on all 33 lists tried (the 32
+  subsets of `review/external-verifier/make_subsets.py` and the list of 865),
+  and on the full list.
+
+Unlike the first eleven, the two wrong ones here overestimated what the
+adversary needs.
